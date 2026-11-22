@@ -3,7 +3,7 @@ import { Link, useRoute } from "wouter";
 import { useState } from "react";
 import InstagramLink from "@/components/InstagramLink";
 import { courseDetails } from "@/data/courseDetails";
-import { getCourseBySlug } from "@/lib/courses";
+import { getCourseBySlug, PUBLIC_COURSES } from "@/lib/courses";
 import NotFound from "@/pages/NotFound";
 import { courseDetailEnglish, courseEnglish } from "@/data/english";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -61,7 +61,7 @@ export default function CoursePage() {
         {detail.image && <img className="course-hero-image" src={detail.image} alt={language === "en" ? `Cover of ${localizedCourse.title}` : `Portada de ${localizedCourse.title}`} />}
         {detail.image && <div className="course-hero-shade" />}
         <div className="course-hero-copy"><p className="mono-label">{modeName} / {modeLabel}</p><p className="course-detail-category">{localizedCourse.category}</p><h1>{localizedCourse.title}</h1><p>{localizedDetail.eyebrow}</p><a href={course.officialUrl} target="_blank" rel="noreferrer" className="detail-cta">{language === "en" ? "More about this skill" : "Más de este skill"} <ArrowUpRight size={17} /></a></div>
-        <span className="course-hero-number">{course.number}</span>
+        <span className="course-hero-number">{String(PUBLIC_COURSES.indexOf(course) + 1).padStart(2, "0")}</span>
       </section>
       <section className="course-story"><div><p className="mono-label">/ {language === "en" ? "The idea" : "La propuesta"}</p><h2>{language === "en" ? <>A clear<br /><em>route.</em></> : <>Una ruta<br /><em>concreta.</em></>}</h2></div><div><p className="course-story-lede">{localizedCourse.longDescription}</p><p>{localizedCourse.description}</p></div></section>
       <section className="course-audience"><div className="course-section-heading"><span>01</span><p>{language === "en" ? "This course is for you if…" : "Este curso es para vos si…"}</p></div><div className="course-points">{localizedDetail.audience.map((item, index) => <article key={item}><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></article>)}</div></section>

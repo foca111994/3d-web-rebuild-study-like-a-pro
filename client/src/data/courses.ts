@@ -1,4 +1,4 @@
-import { COURSES } from "@/lib/courses";
+import { PUBLIC_COURSES } from "@/lib/courses";
 
 export type CatalogCourse = {
   id: string;
@@ -13,7 +13,7 @@ export type CatalogCourse = {
 const base = "https://studylikeapro.art";
 
 // Compatibility view for the master catalogue page. Course content lives in one place.
-export const courses: CatalogCourse[] = COURSES.map((course) => ({
+export const courses: CatalogCourse[] = PUBLIC_COURSES.map((course) => ({
   id: course.slug,
   slug: course.slug,
   title: course.catalog.title,

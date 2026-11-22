@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { courseDetails } from "./courseDetails";
 import { courseDetailEnglish, courseEnglish } from "./english";
-import { COURSES, MODE_ONE, MODE_TWO, getCourseBySlug } from "@/lib/courses";
+import { COURSES, PUBLIC_COURSES, MODE_ONE, MODE_TWO, getCourseBySlug } from "@/lib/courses";
 
 const expected = [
   {
@@ -52,25 +52,31 @@ const detailCovers = [
 describe("Batch 3 course integration", () => {
   it("registers every course in Courses and exactly one requested mode", () => {
     for (const item of expected) {
-      const course = getCourseBySlug(item.slug);
+      const course = COURSES.find(candidate => candidate.slug === item.slug);
       expect(course).toBeDefined();
       expect(COURSES.filter(candidate => candidate.slug === item.slug)).toHaveLength(1);
       expect(MODE_ONE.some(candidate => candidate.slug === item.slug)).toBe(
-        item.mode === MODE_ONE
+        item.mode === MODE_ONE && !course?.hidden
       );
       expect(MODE_TWO.some(candidate => candidate.slug === item.slug)).toBe(
-        item.mode === MODE_TWO
+        item.mode === MODE_TWO && !course?.hidden
       );
     }
   });
 
-  it("places Digital Profit Lab first in its mode section", () => {
-    expect(MODE_TWO[0]?.slug).toBe("digital-profit-lab-academy");
+  it("hides paused courses while preserving their source data", () => {
+    const hidden = ["el-rentable-negocio-de-la-sublimacion", "curso-profesional-de-wrapping-vehicular", "soy-barbero", "digital-profit-lab-academy"];
+    expect(COURSES.filter(course => course.hidden).map(course => course.slug)).toEqual(hidden);
+    expect(PUBLIC_COURSES).toHaveLength(19);
+    for (const slug of hidden) {
+      expect(getCourseBySlug(slug)).toBeUndefined();
+      expect(COURSES.find(course => course.slug === slug)).toBeDefined();
+    }
   });
 
   it("keeps landing, final CTA, and preview assets tied to their own course", () => {
     for (const item of expected) {
-      const course = getCourseBySlug(item.slug);
+      const course = COURSES.find(candidate => candidate.slug === item.slug);
       const detail = courseDetails[item.slug];
       expect(course?.officialUrl).toBe(item.landing);
       expect(course?.orderBumpUrl ?? course?.checkoutUrl ?? course?.officialUrl).toBe(item.final);
@@ -98,7 +104,7 @@ describe("Batch 3 course integration", () => {
 
   it("keeps selected catalogue covers assigned to the correct course", () => {
     for (const [slug, image] of catalogCovers) {
-      const course = getCourseBySlug(slug);
+      const course = COURSES.find(candidate => candidate.slug === slug);
       expect(course?.image).toBe(image);
       expect(existsSync(resolve(process.cwd(), "public", image.slice(1))) ||
         existsSync(resolve(process.cwd(), "client/public", image.slice(1)))).toBe(true);

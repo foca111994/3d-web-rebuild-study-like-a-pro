@@ -17,6 +17,8 @@ export type Course = {
   checkoutUrl?: string;
   orderBumpUrl?: string;
   status: string;
+  /** Temporarily removed from the public catalog and direct course routes. */
+  hidden?: boolean;
   image?: string;
   catalog: {
     title: string;
@@ -33,6 +35,7 @@ export const COURSES: Course[] = [
     category: "Negocios & hobbies",
     title: "El Rentable Negocio de la Sublimación",
     slug: "el-rentable-negocio-de-la-sublimacion",
+    hidden: true,
     description: "Sublimación, equipos y pasos claros para arrancar con más criterio.",
     longDescription: "Aprendé a crear, personalizar y vender productos con una ruta más clara para convertir la sublimación en un negocio real. La formación mezcla sublimación, equipos, diseño y marketing digital en una ruta paso a paso.",
     officialUrl: "https://go.hotmart.com/K105051193P?ap=ffc2",
@@ -155,6 +158,7 @@ export const COURSES: Course[] = [
     category: "Automotor / especialización",
     title: "Curso Profesional de Wrapping Vehicular",
     slug: "curso-profesional-de-wrapping-vehicular",
+    hidden: true,
     description: "Preparación, materiales e instalación para aprender wrapping con un proceso profesional.",
     longDescription: "No necesitás veinte tutoriales más. Necesitás entender el proceso completo: cómo preparar la superficie, elegir y manipular materiales, instalar con criterio y resolver terminaciones de manera profesional.",
     officialUrl: "https://go.hotmart.com/N104872993F",
@@ -305,6 +309,7 @@ export const COURSES: Course[] = [
     category: "Oficios / skills",
     title: "Soy Barbero",
     slug: "soy-barbero",
+    hidden: true,
     description: "Técnica de barbería, práctica y mirada profesional desde los fundamentos.",
     longDescription: "De un corte prolijo a un servicio profesional hay técnica, práctica y atención al detalle. Soy Barbero reúne fundamentos y trabajo con cortes para quienes empiezan y para quienes buscan mejorar su ejecución y construir una práctica más profesional.",
     officialUrl: "https://go.hotmart.com/C107732309U",
@@ -332,6 +337,7 @@ export const COURSES: Course[] = [
     category: "IA / negocios digitales",
     title: "Digital Profit Lab Academy",
     slug: "digital-profit-lab-academy",
+    hidden: true,
     description: "Aplicá IA a la creación, el marketing y la operación de proyectos digitales.",
     longDescription: "Aprender una herramienta puede durar meses; integrar IA en tu forma de trabajar puede acompañar muchos proyectos. Digital Profit Lab Academy recorre flujos de trabajo con IA para crear productos digitales, contenido y sitios, y para apoyar marketing, automatización y productividad.",
     officialUrl: "https://go.hotmart.com/E107732386E",
@@ -341,12 +347,14 @@ export const COURSES: Course[] = [
   },
 ];
 
-export const MODE_ONE = COURSES.filter((course) => course.level === "start-smart");
+export const PUBLIC_COURSES = COURSES.filter((course) => !course.hidden);
+
+export const MODE_ONE = PUBLIC_COURSES.filter((course) => course.level === "start-smart");
 export const MODE_TWO = [
-  ...COURSES.filter((course) => course.slug === "digital-profit-lab-academy"),
-  ...COURSES.filter((course) => course.level === "war-mode" && course.slug !== "digital-profit-lab-academy"),
+  ...PUBLIC_COURSES.filter((course) => course.slug === "digital-profit-lab-academy"),
+  ...PUBLIC_COURSES.filter((course) => course.level === "war-mode" && course.slug !== "digital-profit-lab-academy"),
 ];
 
 export function getCourseBySlug(slug: string) {
-  return COURSES.find((course) => course.slug === slug);
+  return PUBLIC_COURSES.find((course) => course.slug === slug);
 }
