@@ -74,7 +74,7 @@ describe("Batch 3 course integration", () => {
   });
 
   it("publishes the revalidated courses and replaces unavailable vehicle wrapping", () => {
-    expect(PUBLIC_COURSES).toHaveLength(23);
+    expect(PUBLIC_COURSES).toHaveLength(26);
     expect(COURSES.filter(course => course.hidden)).toHaveLength(0);
     for (const slug of ["el-rentable-negocio-de-la-sublimacion", "soy-barbero", "digital-profit-lab-academy", "ploteo-decorativo-deco-wrap"]) {
       expect(getCourseBySlug(slug)).toBeDefined();

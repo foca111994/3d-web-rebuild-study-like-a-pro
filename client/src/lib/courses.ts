@@ -340,15 +340,60 @@ export const COURSES: Course[] = [
     image: "/courses/digital-profit-lab-v20260927.webp",
     catalog: { title: "Digital Profit Lab Academy", category: "IA · Negocios digitales", description: "IA aplicada a workflows profesionales, productos digitales, marketing y operaciones." },
   },
+  {
+    number: "24",
+    level: "war-mode",
+    category: "Oficios / restauración",
+    title: "Restauración Artesanal de Muebles",
+    slug: "restauracion-artesanal-de-muebles",
+    description: "Conocé materiales, técnicas y procesos para recuperar muebles con criterio.",
+    longDescription: "Un recorrido por la madera y la restauración artesanal para comprender materiales, reconocer problemas y trabajar en la recuperación de muebles. La formación del Instituto Superior ISE organiza el aprendizaje en cuatro módulos online, a tu ritmo.",
+    officialUrl: "https://go.hotmart.com/P108849843H",
+    status: "Curso disponible",
+    image: "/courses/restauracion-muebles-card.webp",
+    catalog: { title: "Restauración Artesanal de Muebles", category: "Oficios · Restauración", description: "Una ruta para comprender materiales y recuperar muebles con práctica artesanal." },
+  },
+  {
+    number: "25",
+    level: "start-smart",
+    category: "Gastronomía / oficios",
+    title: "Panadería desde cero",
+    slug: "panaderia-desde-cero",
+    description: "Empezá con ingredientes, higiene y técnicas esenciales de panadería.",
+    longDescription: "Aprendé las bases de la panadería desde casa: organización del área de trabajo, harinas, levaduras, amasado y fermentación. Una introducción práctica que también plantea cómo transformar lo aprendido en un pequeño emprendimiento.",
+    officialUrl: "https://go.hotmart.com/W108849881I",
+    status: "Curso disponible",
+    image: "/courses/panaderia-card.webp",
+    catalog: { title: "Panadería desde cero", category: "Gastronomía · Oficios", description: "Ingredientes, amasado y fermentación para aprender el oficio desde las bases." },
+  },
+  {
+    number: "26",
+    level: "war-mode",
+    category: "Automotor / oficios",
+    title: "Curso de Electricidad Automotriz Básica",
+    slug: "electricidad-automotriz-basica",
+    description: "Entendé circuitos, mediciones y fundamentos eléctricos del vehículo.",
+    longDescription: "Una base técnica para comprender la electricidad automotriz y avanzar hacia el diagnóstico: magnitudes, circuitos, multímetro, ley de Ohm y relés. El programa de Automotriz En Video presenta estos temas como fundamentos para trabajar con vehículos actuales.",
+    officialUrl: "https://go.hotmart.com/F108849925J",
+    checkoutUrl: "https://go.hotmart.com/F108849925J?ap=cd19",
+    status: "Curso disponible",
+    image: "/courses/electricidad-automotriz-card.webp",
+    catalog: { title: "Electricidad Automotriz Básica", category: "Automotor · Oficios", description: "Circuitos, multímetro y mediciones para construir una base de diagnóstico." },
+  },
 ];
 
-export const PUBLIC_COURSES = COURSES.filter((course) => !course.hidden);
+// Keep the editorial priority shared by the full catalogue and both mode rails.
+const FEATURED_ORDER = ["restauracion-artesanal-de-muebles", "panaderia-desde-cero", "electricidad-automotriz-basica", "digital-profit-lab-academy"];
+export const PUBLIC_COURSES = COURSES.filter((course) => !course.hidden).sort((a, b) => {
+  const priority = (slug: string) => {
+    const index = FEATURED_ORDER.indexOf(slug);
+    return index === -1 ? FEATURED_ORDER.length : index;
+  };
+  return priority(a.slug) - priority(b.slug);
+});
 
 export const MODE_ONE = PUBLIC_COURSES.filter((course) => course.level === "start-smart");
-export const MODE_TWO = [
-  ...PUBLIC_COURSES.filter((course) => course.slug === "digital-profit-lab-academy"),
-  ...PUBLIC_COURSES.filter((course) => course.level === "war-mode" && course.slug !== "digital-profit-lab-academy"),
-];
+export const MODE_TWO = PUBLIC_COURSES.filter((course) => course.level === "war-mode");
 
 export function getCourseBySlug(slug: string) {
   return PUBLIC_COURSES.find((course) => course.slug === slug);
