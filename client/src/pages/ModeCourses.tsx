@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import InstagramLink from "@/components/InstagramLink";
+import { ContactLinks } from "@/components/InstagramLink";
 import { MODE_ONE, MODE_TWO, type Course } from "@/lib/courses";
 import { courseEnglish } from "@/data/english";
 import { useLanguage, type Language } from "@/contexts/LanguageContext";
@@ -47,7 +47,7 @@ function ModeCoursesPage({ mode, courses }: { mode: "start" | "ninja"; courses: 
       </section>
       <section className="mode-courses-intro"><p>{start ? (language === "en" ? `${courses.length} routes to begin a new skill with clarity and put it into practice.` : `${courses.length} rutas para empezar una nueva skill con claridad y llevarla a la práctica.`) : (language === "en" ? `${courses.length} routes to go deeper, practise and master a skill with better judgment.` : `${courses.length} rutas para profundizar, practicar y dominar una skill con más criterio.`)}</p><span>{String(courses.length).padStart(2, "0")} {language === "en" ? "selected courses" : "cursos seleccionados"}</span></section>
       <section className="mode-courses-list">{courses.map((course, index) => <ModeRow course={course} index={index} language={language} key={course.slug} />)}</section>
-      <footer className="mode-courses-footer"><span>Study Like a Pro · {start ? "Start Smart" : "Ninja Mode"}</span><InstagramLink /><a href="/pilot-3d">{language === "en" ? "Back to inventory" : "Volver al inventario"}</a></footer>
+      <footer className="mode-courses-footer"><span>Study Like a Pro · {start ? "Start Smart" : "Ninja Mode"}</span><ContactLinks /><a href="/pilot-3d">{language === "en" ? "Back to inventory" : "Volver al inventario"}</a></footer>
     </main>
   );
 }

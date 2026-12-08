@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import ProgressiveInventoryObject, { preloadInventoryModel } from "@/components/ProgressiveInventoryObject";
 import { canPrefetchModel, scheduleModelWarmup, MOBILE_SCENE_QUERY } from "@/lib/inventoryLoading";
-import InstagramLink from "@/components/InstagramLink";
+import { ContactLinks } from "@/components/InstagramLink";
 import LanguageToggle from "@/components/LanguageToggle";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -206,7 +206,7 @@ export default function Pilot3D() {
         <div className="pilot-footer-mobile-copy">
           <p className="pilot-footer-short">{language === "en" ? "Clarity, no noise" : "Claridad sin humo"}</p>
         </div>
-        <InstagramLink compact />
+        <ContactLinks compact />
         <a href="/" className="pilot-link pilot-link-desktop">{language === "en" ? "Back to inventory" : "Volver al inventario"} <ArrowUpRight size={14} /></a>
         <a href="/" className="pilot-link pilot-link-mobile">Skills? Get 'Em <ArrowUpRight size={14} /></a>
       </footer>

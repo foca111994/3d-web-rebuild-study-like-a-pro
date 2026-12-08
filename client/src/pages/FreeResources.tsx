@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowUpRight, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { freeResources } from "@/data/freeResources";
-import InstagramLink from "@/components/InstagramLink";
+import { ContactLinks } from "@/components/InstagramLink";
 import StudyMethodsLab from "@/components/StudyMethodsLab";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { resourceEnglish } from "@/data/english";
@@ -77,7 +77,7 @@ export default function FreeResources() {
         {filtered.length === 0 && <p className="resources-empty">{language === "en" ? "We couldn't find any tools matching those filters." : "No encontramos herramientas con esos filtros."}</p>}
       </section>
 
-      <footer className="resources-footer"><span>Study Like a Pro · Free Resources</span><InstagramLink /><a href="/pilot-3d">{language === "en" ? "Back to inventory" : "Volver al inventario"}</a></footer>
+      <footer className="resources-footer"><span>Study Like a Pro · Free Resources</span><ContactLinks /><a href="/pilot-3d">{language === "en" ? "Back to inventory" : "Volver al inventario"}</a></footer>
     </main>
   );
 }

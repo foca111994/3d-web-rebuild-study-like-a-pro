@@ -2,7 +2,7 @@
  * Style direction: Cine editorial de taller — el hero se convierte en una secuencia
  * scrollytelling: cámara por frames, escenas superpuestas, azul fotográfico y papel.
  */
-import { ArrowDown, ArrowUpRight, ExternalLink, Instagram, Menu, Pause, Play, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ExternalLink, Instagram, Mail, Menu, Pause, Play, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { MODE_ONE, MODE_TWO, type Course } from "@/lib/courses";
 import { courseEnglish } from "@/data/english";
@@ -271,7 +271,7 @@ export default function Home() {
       <CourseRail courses={MODE_TWO} mode="Modo 2" heading={text.modes.two} language={language} light />
 
       <section className="closing-section"><div className="closing-stamp">SLP<br /><span>01</span></div><p className="mono-label">{text.closingLabel}</p><h2>{text.closingTitle}<br /><em>{text.closingAccent}</em></h2><a className="dark-cta" href="https://studylikeapro.art/cursos-courses" target="_blank" rel="noreferrer">{text.explore} <ArrowUpRight size={16} /></a></section>
-      <footer className="new-footer"><a className="footer-logo" href="https://studylikeapro.art/" target="_blank" rel="noreferrer"><img src={LOGO_SKY} alt="Study Like a Pro" /></a><div className="footer-meta"><p>{text.footerCopy}</p><div className="footer-links"><a href="#top">{text.backTop} <ArrowUpRight size={13} /></a><a href="https://www.instagram.com/studylikeapro.art/" target="_blank" rel="noreferrer" aria-label="Instagram de Study Like a Pro"><Instagram size={17} /> Instagram</a></div><span>© 2026 Study Like a Pro / All rights reserved.</span></div></footer>
+      <footer className="new-footer"><a className="footer-logo" href="https://studylikeapro.art/" target="_blank" rel="noreferrer"><img src={LOGO_SKY} alt="Study Like a Pro" /></a><div className="footer-meta"><p>{text.footerCopy}</p><div className="footer-links"><a href="#top">{text.backTop} <ArrowUpRight size={13} /></a><a href="https://www.instagram.com/studylikeapro.art/" target="_blank" rel="noreferrer" aria-label="Instagram de Study Like a Pro"><Instagram size={17} /> Instagram</a><a href="mailto:skills@hola.studylikeapro.art" aria-label="Enviar un correo a skills@hola.studylikeapro.art" title="skills@hola.studylikeapro.art"><Mail size={17} /></a></div><span>© 2026 Study Like a Pro / All rights reserved.</span></div></footer>
     </main>
   );
 }

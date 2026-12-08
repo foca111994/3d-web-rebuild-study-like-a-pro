@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useMemo, useState } from "react";
-import InstagramLink from "@/components/InstagramLink";
+import { ContactLinks } from "@/components/InstagramLink";
 import { courses } from "@/data/courses";
 import { courseEnglish } from "@/data/english";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -51,7 +51,7 @@ export default function Courses() {
         })}
       </section>
 
-      <footer className="courses-footer"><span>Study Like a Pro · Courses</span><InstagramLink /><a href="/pilot-3d">{language === "en" ? "Back to inventory" : "Volver al inventario"}</a></footer>
+      <footer className="courses-footer"><span>Study Like a Pro · Courses</span><ContactLinks /><a href="/pilot-3d">{language === "en" ? "Back to inventory" : "Volver al inventario"}</a></footer>
     </main>
   );
 }

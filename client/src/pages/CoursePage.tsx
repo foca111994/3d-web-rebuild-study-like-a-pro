@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowUpRight, ExternalLink, Play } from "lucide-react";
 import { Link, useRoute } from "wouter";
 import { useState } from "react";
-import InstagramLink from "@/components/InstagramLink";
+import { ContactLinks } from "@/components/InstagramLink";
 import { courseDetails } from "@/data/courseDetails";
 import { getCourseBySlug, PUBLIC_COURSES } from "@/lib/courses";
 import NotFound from "@/pages/NotFound";
@@ -72,7 +72,7 @@ export default function CoursePage() {
       {detail.studyResource && <section className="course-reading"><div className="course-reading-copy"><p className="mono-label">{language === "en" ? "EXTRA / READING" : "EXTRA / LECTURA"}</p><h2>{language === "en" ? <>More context<br /><em>for the craft.</em></> : <>Más contexto<br /><em>para crear.</em></>}</h2><p>{language === "en" ? "A visual companion to explore the techniques behind a resin river table and understand the process before planning your own project." : detail.studyResource.description}</p><a href={detail.studyResource.src} target="_blank" rel="noreferrer">{language === "en" ? "Open the guide" : "Abrir el libro"} <ExternalLink size={15} /></a></div><iframe src={detail.studyResource.src} title={language === "en" ? "Resin tables guide" : detail.studyResource.title} loading="lazy" /></section>}
       {detail.pdf && <section className="course-program"><div><p className="mono-label">03 / {language === "en" ? "Program" : "Programa"}</p><h2>{language === "en" ? <>Explore the<br /><em>syllabus.</em></> : <>Explorá el<br /><em>temario.</em></>}</h2><p>{language === "en" ? "Review the published document to understand the route before deciding." : "Revisá el documento publicado para conocer el recorrido antes de decidir."}</p></div><iframe src={detail.pdf} title={language === "en" ? `Program for ${localizedCourse.title}` : `Programa de ${localizedCourse.title}`} loading="lazy" allow="autoplay" /></section>}
       <section className="course-final-cta"><span>{language === "en" ? "Final / Next step" : "Final / Próximo paso"}</span><h2>{language === "en" ? <>Is this the skill<br />you want to learn?</> : <>¿Es la skill<br />que querés aprender?</>}</h2><a href={finalConversionUrl} target="_blank" rel="noreferrer">{language === "en" ? "Check availability" : "Ver disponibilidad"} <ArrowUpRight size={20} /></a></section>
-      <footer className="course-detail-footer"><Link href="/" className="footer-logo-link" aria-label={language === "en" ? "Back to home" : "Volver al inicio"}><img src="/brand/study-like-a-pro-sky.png" alt="Study Like a Pro" /></Link><InstagramLink compact /><span>© 2026 Study Like a Pro / {language === "en" ? "No noise" : "Sin humo"}</span></footer>
+      <footer className="course-detail-footer"><Link href="/" className="footer-logo-link" aria-label={language === "en" ? "Back to home" : "Volver al inicio"}><img src="/brand/study-like-a-pro-sky.png" alt="Study Like a Pro" /></Link><ContactLinks compact /><span>© 2026 Study Like a Pro / {language === "en" ? "No noise" : "Sin humo"}</span></footer>
     </main>
   );
 }

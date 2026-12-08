@@ -1,4 +1,4 @@
-import { Instagram } from "lucide-react";
+import { Instagram, Mail } from "lucide-react";
 
 export default function InstagramLink({ compact = false }: { compact?: boolean }) {
   return (
@@ -12,5 +12,21 @@ export default function InstagramLink({ compact = false }: { compact?: boolean }
       <Instagram size={compact ? 17 : 20} strokeWidth={1.7} />
       {!compact && <span>Instagram</span>}
     </a>
+  );
+}
+
+export function ContactLinks({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className="site-social-links" aria-label="Contacto de Study Like a Pro">
+      <InstagramLink compact={compact} />
+      <a
+        className="site-email"
+        href="mailto:skills@hola.studylikeapro.art"
+        aria-label="Enviar un correo a skills@hola.studylikeapro.art"
+        title="skills@hola.studylikeapro.art"
+      >
+        <Mail size={compact ? 17 : 20} strokeWidth={1.7} />
+      </a>
+    </div>
   );
 }

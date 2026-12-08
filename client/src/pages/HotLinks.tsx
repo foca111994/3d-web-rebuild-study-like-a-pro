@@ -2,7 +2,7 @@
  * Style direction: Editorial de Taller — fotografía táctil, composición de portada,
  * rojo ladrillo, marfil de papel y señales utilitarias de catálogo.
  */
-import { ArrowUpRight, ExternalLink, Instagram, Menu, X } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Instagram, Mail, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { MODE_ONE } from "@/lib/courses";
 
@@ -83,7 +83,10 @@ export default function Home() {
           <p>Actualizamos los hot links cada una o dos semanas.<br />Volvé cuando quieras ver qué skill sigue.</p>
           <div className="footer-bottom">
             <span>© 2026 SLP / Sin humo</span>
-            <a href="https://www.instagram.com/studylikeapro.art/" target="_blank" rel="noreferrer" aria-label="Instagram de Study Like a Pro"><Instagram size={17} /></a>
+            <div className="site-social-links">
+              <a href="https://www.instagram.com/studylikeapro.art/" target="_blank" rel="noreferrer" aria-label="Instagram de Study Like a Pro"><Instagram size={17} /></a>
+              <a href="mailto:skills@hola.studylikeapro.art" aria-label="Enviar un correo a skills@hola.studylikeapro.art" title="skills@hola.studylikeapro.art"><Mail size={17} /></a>
+            </div>
           </div>
         </footer>
       </div>
