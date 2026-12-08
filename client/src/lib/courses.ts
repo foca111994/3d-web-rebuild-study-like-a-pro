@@ -363,7 +363,7 @@ export const COURSES: Course[] = [
     longDescription: "Aprendé las bases de la panadería desde casa: organización del área de trabajo, harinas, levaduras, amasado y fermentación. Una introducción práctica que también plantea cómo transformar lo aprendido en un pequeño emprendimiento.",
     officialUrl: "https://go.hotmart.com/W108849881I",
     status: "Curso disponible",
-    image: "/courses/panaderia-curso-v20261209.webp",
+    image: "/courses/panaderia-banner-v20261209.webp",
     catalog: { title: "Panadería desde cero", category: "Gastronomía · Oficios", description: "Ingredientes, amasado y fermentación para aprender el oficio desde las bases." },
   },
   {
