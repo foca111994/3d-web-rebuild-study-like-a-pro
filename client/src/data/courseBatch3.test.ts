@@ -7,6 +7,14 @@ import { COURSES, PUBLIC_COURSES, MODE_ONE, MODE_TWO, getCourseBySlug } from "@/
 
 const expected = [
   {
+    slug: "ploteo-decorativo-deco-wrap",
+    mode: MODE_TWO,
+    landing: "https://go.hotmart.com/U108849283A",
+    final: "https://go.hotmart.com/U108849283A",
+    image: "/courses/deco-wrap-cover.webp",
+    detailImage: "/courses/deco-wrap-banner.webp",
+  },
+  {
     slug: "soy-barbero",
     mode: MODE_TWO,
     landing: "https://go.hotmart.com/C107732309U",
@@ -33,7 +41,7 @@ const catalogCovers = [
   ["piezas-decorativas-en-cemento", "/courses/piezas-cemento-v20260927.webp"],
   ["full-reposteria-desde-cero", "/courses/full-reposteria-v20260930.webp"],
   ["velas-artesanales-para-emprender", "/courses/velas-artesanales-v20260927.webp"],
-  ["curso-profesional-de-wrapping-vehicular", "/courses/wrapping-vehicular-v20260927.webp"],
+  ["ploteo-decorativo-deco-wrap", "/courses/deco-wrap-cover.webp"],
   ["administracion-de-taller", "/courses/administracion-taller-v20260930.webp"],
   ["sistemas-de-seguridad-total", "/courses/seguridad-automotriz-v20260930.webp"],
   ["accesorios-en-resina", "/courses/accesorios-resina-v20260927.webp"],
@@ -47,6 +55,7 @@ const detailCovers = [
   ["depilacion-profesional-con-cera", "/courses/depilacion-cera-v20260930.webp"],
   ["full-reposteria-desde-cero", "/courses/full-reposteria-v20260930.webp"],
   ["velas-artesanales-para-emprender", "/courses/velas-artesanales-interior-v20260930.webp"],
+  ["ploteo-decorativo-deco-wrap", "/courses/deco-wrap-banner.webp"],
 ] as const;
 
 describe("Batch 3 course integration", () => {
@@ -64,14 +73,17 @@ describe("Batch 3 course integration", () => {
     }
   });
 
-  it("hides paused courses while preserving their source data", () => {
-    const hidden = ["el-rentable-negocio-de-la-sublimacion", "curso-profesional-de-wrapping-vehicular", "soy-barbero", "digital-profit-lab-academy"];
-    expect(COURSES.filter(course => course.hidden).map(course => course.slug)).toEqual(hidden);
-    expect(PUBLIC_COURSES).toHaveLength(19);
-    for (const slug of hidden) {
-      expect(getCourseBySlug(slug)).toBeUndefined();
-      expect(COURSES.find(course => course.slug === slug)).toBeDefined();
+  it("publishes the revalidated courses and replaces unavailable vehicle wrapping", () => {
+    expect(PUBLIC_COURSES).toHaveLength(23);
+    expect(COURSES.filter(course => course.hidden)).toHaveLength(0);
+    for (const slug of ["el-rentable-negocio-de-la-sublimacion", "soy-barbero", "digital-profit-lab-academy", "ploteo-decorativo-deco-wrap"]) {
+      expect(getCourseBySlug(slug)).toBeDefined();
     }
+    expect(getCourseBySlug("curso-profesional-de-wrapping-vehicular")).toBeUndefined();
+    expect(courseDetails["curso-profesional-de-wrapping-vehicular"]).toBeUndefined();
+    expect(courseEnglish["curso-profesional-de-wrapping-vehicular"]).toBeUndefined();
+    expect(courseDetailEnglish["curso-profesional-de-wrapping-vehicular"]).toBeUndefined();
+    expect(getCourseBySlug("el-rentable-negocio-de-la-sublimacion")?.officialUrl).toBe("https://go.hotmart.com/K105051193P");
   });
 
   it("keeps landing, final CTA, and preview assets tied to their own course", () => {
@@ -86,7 +98,7 @@ describe("Batch 3 course integration", () => {
 
       if (item.image?.startsWith("/")) {
         expect(course?.image).toBe(item.image);
-        expect(detail.image).toBe(item.image);
+        expect(detail.image).toBe("detailImage" in item ? item.detailImage : item.image);
         const localAssetPaths = [
           resolve(process.cwd(), "public", item.image.slice(1)),
           resolve(process.cwd(), "client/public", item.image.slice(1)),
@@ -140,5 +152,11 @@ describe("Batch 3 course integration", () => {
     const pdfPath = resolve(process.cwd(), "client/public/pdfs/guia-mesas-resina.pdf");
     expect(existsSync(pdfPath)).toBe(true);
     expect(statSync(pdfPath).size).toBeLessThan(25 * 1024 * 1024);
+  });
+
+  it("assigns each new preview to its own course", () => {
+    expect(courseDetails["ploteo-decorativo-deco-wrap"].videos).toEqual(["https://www.youtube-nocookie.com/embed/qvpUTrqaW14?rel=0&modestbranding=1&playsinline=1"]);
+    expect(courseDetails["digital-profit-lab-academy"].videos).toEqual(["https://www.digitalprofitlabai.com/images/vsl-general.mp4"]);
+    expect(COURSES.map(course => course.officialUrl)).not.toContain("https://go.hotmart.com/N104872993F");
   });
 });

@@ -27,6 +27,8 @@ function CourseVideo({ src, title, preview, playLabel, fallbackLabel }: {
             <img src={preview.poster} alt="" />
             <span><Play size={22} fill="currentColor" aria-hidden="true" /></span>
           </button>
+        ) : src?.endsWith(".mp4") ? (
+          <video src={src} controls preload="none" playsInline aria-label={title} />
         ) : (
           <iframe src={embedUrl} title={title} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowFullScreen />
         )}
