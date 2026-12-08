@@ -6,8 +6,8 @@ import { courseEnglish, courseDetailEnglish } from "./english";
 import { COURSES, MODE_ONE, MODE_TWO, PUBLIC_COURSES } from "@/lib/courses";
 
 const newCourses = [
-  { slug: "restauracion-artesanal-de-muebles", affiliate: "https://go.hotmart.com/P108849843H", level: "war-mode", cover: "restauracion-muebles-card.webp", hero: "restauracion-muebles-hero.webp" },
-  { slug: "panaderia-desde-cero", affiliate: "https://go.hotmart.com/W108849881I", level: "start-smart", cover: "panaderia-card.webp", hero: "panaderia-card.webp" },
+  { slug: "restauracion-artesanal-de-muebles", affiliate: "https://go.hotmart.com/P108849843H", level: "war-mode", cover: "restauracion-muebles-card-v20261209.webp", hero: "restauracion-muebles-hero.webp" },
+  { slug: "panaderia-desde-cero", affiliate: "https://go.hotmart.com/W108849881I", level: "start-smart", cover: "panaderia-curso-v20261209.webp", hero: "panaderia-banner-v20261209.webp" },
   { slug: "electricidad-automotriz-basica", affiliate: "https://go.hotmart.com/F108849925J", level: "war-mode", cover: "electricidad-automotriz-card.webp", hero: "electricidad-automotriz-hero.webp" },
 ] as const;
 
