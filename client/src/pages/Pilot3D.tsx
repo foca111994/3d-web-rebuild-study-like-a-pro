@@ -74,14 +74,16 @@ export default function Pilot3D() {
   const [active, setActive] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
-  const touchStartX = useRef<number | null>(null);
-  const touchCanNavigate = useRef(false);
+  const touchStart = useRef<{ x: number; y: number; canNavigate: boolean } | null>(null);
+  const lastTouchEndAt = useRef(0);
   const objectPointerStart = useRef<{ x: number; y: number } | null>(null);
   const objectWasDragged = useRef(false);
   const current = inventory[activeIndex];
   const total = String(inventory.length).padStart(2, "0");
   const previous = inventory[(activeIndex - 1 + inventory.length) % inventory.length];
   const next = inventory[(activeIndex + 1) % inventory.length];
+  const previousLabel = language === "en" ? previous.short : previous.title;
+  const nextLabel = language === "en" ? next.short : next.title;
   const displayTitle = language === "en" && current.subtitle ? current.subtitle : current.title;
   const displaySubtitle = language === "en" ? current.title : current.subtitle;
 
@@ -93,6 +95,8 @@ export default function Pilot3D() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
       if (event.key === "ArrowLeft") move(-1);
       if (event.key === "ArrowRight") move(1);
     };
@@ -123,16 +127,28 @@ export default function Pilot3D() {
 
   const onTouchStart = (event: React.TouchEvent) => {
     const target = event.target as HTMLElement;
-    touchCanNavigate.current = !target.closest(".pilot-active-slot, .pilot-controls, a, button");
-    touchStartX.current = event.touches[0]?.clientX ?? null;
+    const touch = event.touches[0];
+    if (!touch) return;
+    touchStart.current = {
+      x: touch.clientX,
+      y: touch.clientY,
+      canNavigate: !target.closest(".pilot-active-slot, .pilot-controls, a, button:not(.pilot-neighbor)"),
+    };
   };
   const onTouchEnd = (event: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const delta = (event.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
-    if (touchCanNavigate.current && Math.abs(delta) > 42) move(delta < 0 ? 1 : -1);
-    touchStartX.current = null;
-    touchCanNavigate.current = false;
+    const start = touchStart.current;
+    const touch = event.changedTouches[0];
+    if (!start || !touch) return;
+    const deltaX = touch.clientX - start.x;
+    const deltaY = touch.clientY - start.y;
+    lastTouchEndAt.current = Date.now();
+    const isHorizontalSwipe = Math.abs(deltaX) > 42 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25;
+    if (start.canNavigate && isHorizontalSwipe) {
+      move(deltaX < 0 ? 1 : -1);
+    }
+    touchStart.current = null;
   };
+  const onTouchCancel = () => { touchStart.current = null; };
 
   const onObjectPointerDown = (event: React.PointerEvent) => {
     objectPointerStart.current = { x: event.clientX, y: event.clientY };
@@ -160,15 +176,27 @@ export default function Pilot3D() {
         <div className="pilot-header-language"><LanguageToggle /></div>
       </header>
 
-      <section className="pilot-stage" data-object={current.number} aria-label={`Objeto ${current.number}: ${current.title}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+      <section className="pilot-stage" data-object={current.number} aria-label={language === "en" ? `Item ${current.number}: ${displayTitle}` : `Objeto ${current.number}: ${displayTitle}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={onTouchCancel}>
         <div className="pilot-object-heading">
           <span>{current.number} / {total}</span>
           <TextSwap as="h1" text={displayTitle} />
           {displaySubtitle && <TextSwap as="small" text={displaySubtitle} />}
         </div>
-        <div className="pilot-neighbors" aria-hidden="true">
-          <div className="pilot-neighbor pilot-neighbor--previous"><ProgressiveInventoryObject key={previous.model} active={active} enabled={!mobile && canPrefetch() && neighborsEnabled && nextReady} label={`Vista previa de ${previous.title}`} modelSize={previous.size} preview url={previous.model} poster={previous.preview} /><span>{previous.number} · {previous.short}</span></div>
-          <div className="pilot-neighbor pilot-neighbor--next"><ProgressiveInventoryObject key={next.model} active={active} enabled={!mobile && canPrefetch() && neighborsEnabled} onReady={() => setNextReady(true)} label={`Vista previa de ${next.title}`} modelSize={next.size} preview url={next.model} poster={next.preview} /><span>{next.number} · {next.short}</span></div>
+        <div className="pilot-neighbors">
+          <button type="button" className="pilot-neighbor pilot-neighbor--previous" onClick={() => {
+            if (Date.now() - lastTouchEndAt.current < 750) return;
+            move(-1);
+          }} aria-label={language === "en" ? `Go to ${previousLabel}` : `Ir a ${previousLabel}`} data-direction-label={language === "en" ? "Previous" : "Anterior"}>
+            <ProgressiveInventoryObject key={previous.model} active={active} enabled={!mobile && canPrefetch() && neighborsEnabled && nextReady} label={language === "en" ? `Preview of ${previousLabel}` : `Vista previa de ${previousLabel}`} modelSize={previous.size} preview url={previous.model} poster={previous.preview} />
+            <span>{previous.number} · {previous.short}</span>
+          </button>
+          <button type="button" className="pilot-neighbor pilot-neighbor--next" onClick={() => {
+            if (Date.now() - lastTouchEndAt.current < 750) return;
+            move(1);
+          }} aria-label={language === "en" ? `Go to ${nextLabel}` : `Ir a ${nextLabel}`} data-direction-label={language === "en" ? "Next" : "Siguiente"}>
+            <ProgressiveInventoryObject key={next.model} active={active} enabled={!mobile && canPrefetch() && neighborsEnabled} onReady={() => setNextReady(true)} label={language === "en" ? `Preview of ${nextLabel}` : `Vista previa de ${nextLabel}`} modelSize={next.size} preview url={next.model} poster={next.preview} />
+            <span>{next.number} · {next.short}</span>
+          </button>
         </div>
         <div
           key={current.number}
