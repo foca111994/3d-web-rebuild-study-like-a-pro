@@ -9,6 +9,7 @@ import { lazy, Suspense } from "react";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
+import MetaPixelConsent from "./components/MetaPixelConsent";
 const CoursePage = lazy(() => import("./pages/CoursePage"));
 const Home = lazy(() => import("./pages/Home"));
 const HotLinks = lazy(() => import("./pages/HotLinks"));
@@ -48,6 +49,7 @@ export default function App() {
           <TooltipProvider>
             <Toaster />
             <Suspense fallback={<main className="route-loading" role="status">Cargando…</main>}><Router /></Suspense>
+            <MetaPixelConsent />
           </TooltipProvider>
         </LanguageProvider>
       </ThemeProvider>
