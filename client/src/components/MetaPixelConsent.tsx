@@ -94,15 +94,15 @@ export default function MetaPixelConsent() {
         <aside className="slp-consent" aria-label={spanish ? "Preferencias de privacidad" : "Privacy preferences"}>
           <p>
             {spanish
-              ? "¿Nos permitís medir las visitas con el píxel de Meta para mejorar nuestros anuncios? Solo se activa si aceptás."
-              : "May we measure visits with the Meta Pixel to improve our ads? It only loads if you accept."}
+              ? "Queremos ofrecerte una mejor experiencia. Con tu permiso, usamos cookies para entender cómo se usa esta web y mejorar nuestros anuncios."
+              : "We want to give you a better experience. With your permission, we use cookies to understand how this website is used and improve our ads."}
           </p>
           <details>
-            <summary>{spanish ? "Cómo funciona" : "How it works"}</summary>
+            <summary>{spanish ? "Preferencias" : "Preferences"}</summary>
             <p>
               {spanish
-                ? "Meta recibe las páginas visitadas y puede usar cookies para medir anuncios. No enviamos ventas de Hotmart desde esta web. Guardamos tu elección en este navegador; podés cambiarla aquí cuando quieras. Consultas: skills@hola.studylikeapro.art."
-                : "Meta receives visited pages and may use cookies to measure ads. This site does not send Hotmart sales. Your choice is saved in this browser; you can change it here anytime. Contact: skills@hola.studylikeapro.art."}
+                ? "El píxel de Meta recibe información sobre las páginas que visitás y puede usar cookies para medir nuestros anuncios. Esta web no envía ventas de Hotmart. Guardamos tu elección en este navegador y podés cambiarla aquí cuando quieras. Consultas: skills@hola.studylikeapro.art."
+                : "The Meta Pixel receives information about the pages you visit and may use cookies to measure our ads. This website does not send Hotmart sales. Your choice is saved in this browser, and you can change it here at any time. Questions: skills@hola.studylikeapro.art."}
             </p>
           </details>
           <div className="slp-consent-actions">
@@ -112,9 +112,11 @@ export default function MetaPixelConsent() {
         </aside>
       )}
       {consent !== null && !preferencesOpen && (
-        <button type="button" className="slp-privacy-button" onClick={() => setPreferencesOpen(true)}>
-          {spanish ? "Privacidad" : "Privacy"}
-        </button>
+        <div className="slp-privacy-link-wrap">
+          <button type="button" className="slp-privacy-button" onClick={() => setPreferencesOpen(true)}>
+            {spanish ? "Privacidad" : "Privacy"}
+          </button>
+        </div>
       )}
     </>
   );

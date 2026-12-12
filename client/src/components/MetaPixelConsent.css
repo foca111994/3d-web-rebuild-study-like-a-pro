@@ -1,20 +1,16 @@
-.slp-consent,
-.slp-privacy-button {
+.slp-consent {
   position: fixed;
   z-index: 10000;
   left: max(12px, env(safe-area-inset-left));
   bottom: max(12px, env(safe-area-inset-bottom));
   box-sizing: border-box;
+  width: min(430px, calc(100vw - 24px));
+  padding: 16px;
   color: #202020;
   background: #f7f5ef;
   border: 1px solid #777;
   box-shadow: 3px 3px 0 #a03d36;
   font: 13px/1.5 system-ui, sans-serif;
-}
-
-.slp-consent {
-  width: min(430px, calc(100vw - 24px));
-  padding: 16px;
 }
 
 .slp-consent p { margin: 0 0 9px; }
@@ -29,7 +25,28 @@
   border-radius: 0;
 }
 .slp-consent-actions button:last-child { background: #262626; color: #fff; }
-.slp-privacy-button { font-size: 11px; }
+
+.slp-privacy-link-wrap {
+  display: flex;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  padding: 4px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+}
+
+.slp-privacy-button {
+  position: static;
+  z-index: auto;
+  color: #555;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  font: 11px/1.5 system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.slp-privacy-button:hover { color: #202020; }
+.slp-privacy-button:focus-visible { outline: 2px solid #a03d36; outline-offset: 2px; }
 
 @media (max-width: 480px) {
   .slp-consent { padding: 12px; }
