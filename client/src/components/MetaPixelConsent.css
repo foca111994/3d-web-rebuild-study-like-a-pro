@@ -1,0 +1,36 @@
+.slp-consent,
+.slp-privacy-button {
+  position: fixed;
+  z-index: 10000;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  color: #202020;
+  background: #f7f5ef;
+  border: 1px solid #777;
+  box-shadow: 3px 3px 0 #a03d36;
+  font: 13px/1.5 system-ui, sans-serif;
+}
+
+.slp-consent {
+  width: min(430px, calc(100vw - 24px));
+  padding: 16px;
+}
+
+.slp-consent p { margin: 0 0 9px; }
+.slp-consent details { margin-bottom: 12px; }
+.slp-consent details p { margin: 8px 0; }
+.slp-consent summary { cursor: pointer; text-decoration: underline; }
+.slp-consent-actions { display: flex; gap: 10px; }
+.slp-consent-actions button,
+.slp-privacy-button {
+  cursor: pointer;
+  padding: 7px 12px;
+  border-radius: 0;
+}
+.slp-consent-actions button:last-child { background: #262626; color: #fff; }
+.slp-privacy-button { font-size: 11px; }
+
+@media (max-width: 480px) {
+  .slp-consent { padding: 12px; }
+}
