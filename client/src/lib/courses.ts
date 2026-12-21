@@ -39,7 +39,7 @@ export const COURSES: Course[] = [
     longDescription: "Aprendé a crear, personalizar y vender productos con una ruta más clara para convertir la sublimación en un negocio real. La formación mezcla sublimación, equipos, diseño y marketing digital en una ruta paso a paso.",
     officialUrl: "https://go.hotmart.com/K105051193P",
     status: "Curso disponible",
-    image: "/courses/sublimacion.webp",
+    image: "/courses/sublimacion-productor-portada-20261221.webp",
     catalog: { title: "El Rentable Negocio de la Sublimación", category: "Negocios · Hobbies", description: "Entendé la sublimación desde la técnica y su potencial como línea de productos y servicios." },
   },
   {
@@ -188,7 +188,7 @@ export const COURSES: Course[] = [
     officialUrl: "https://go.hotmart.com/D106993769O",
     checkoutUrl: "https://go.hotmart.com/D106993769O?ap=2bad",
     status: "Curso disponible",
-    image: "/courses/seguridad-automotriz-v20260930.webp",
+    image: "/courses/pexels-tima-miroshnichenko-5860098.webp",
     catalog: { title: "Sistemas de Seguridad Total", category: "Automotor · Especialización", description: "Una ruta técnica de siete módulos sobre seguridad automotriz." },
   },
   {
@@ -241,7 +241,7 @@ export const COURSES: Course[] = [
     officialUrl: "https://go.hotmart.com/E104803410I",
     orderBumpUrl: "https://go.hotmart.com/E104803410I?ap=12f7",
     status: "Curso disponible",
-    image: "/courses/accesorios-resina-v20260927.webp",
+    image: "/courses/pexels-cottonbro-4686938.webp",
     catalog: { title: "Accesorios en Resina para Emprender", category: "Manualidades · Creatividad", description: "Una ruta inicial para crear accesorios con resina y desarrollar productos propios." },
   },
   {
@@ -255,7 +255,7 @@ export const COURSES: Course[] = [
     officialUrl: "https://go.hotmart.com/I104803402L",
     orderBumpUrl: "https://go.hotmart.com/I104803402L?ap=81f2",
     status: "Curso disponible",
-    image: "/courses/piezas-cemento-v20260927.webp",
+    image: "/courses/pexels-koolshooters-9736766.webp",
     catalog: { title: "Piezas Decorativas en Cemento", category: "Manualidades · Decoración", description: "Aprendé a crear piezas de cemento desde cero, con atención al proceso y los acabados." },
   },
   {

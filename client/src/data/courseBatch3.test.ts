@@ -39,20 +39,22 @@ const expected = [
 ];
 
 const catalogCovers = [
-  ["piezas-decorativas-en-cemento", "/courses/piezas-cemento-v20260927.webp"],
+  ["piezas-decorativas-en-cemento", "/courses/pexels-koolshooters-9736766.webp"],
   ["full-reposteria-desde-cero", "/courses/pexels-tuti-isnawati-2160809826-41764589.webp"],
   ["velas-artesanales-para-emprender", "/courses/pexels-vlada-karpovich-6755796.webp"],
   ["ploteo-decorativo-deco-wrap", "/courses/deco-wrap-cover.webp"],
   ["administracion-de-taller", "/courses/administracion-taller-v20260930.webp"],
-  ["sistemas-de-seguridad-total", "/courses/seguridad-automotriz-v20260930.webp"],
-  ["accesorios-en-resina", "/courses/accesorios-resina-v20260927.webp"],
+  ["sistemas-de-seguridad-total", "/courses/pexels-tima-miroshnichenko-5860098.webp"],
+  ["accesorios-en-resina", "/courses/pexels-cottonbro-4686938.webp"],
+  ["el-rentable-negocio-de-la-sublimacion", "/courses/sublimacion-productor-portada-20261221.webp"],
   ["depilacion-profesional-con-cera", "/courses/pexels-n-voitkevich-5128227.webp"],
 ] as const;
 
 const detailCovers = [
   ["administracion-de-taller", "/courses/administracion-taller-v20260930.webp"],
-  ["sistemas-de-seguridad-total", "/courses/seguridad-automotriz-v20260930.webp"],
-  ["accesorios-en-resina", "/courses/accesorios-resina-interior-v20260930.webp"],
+  ["sistemas-de-seguridad-total", "/courses/pexels-bybulatt-1243575272-38264272.webp"],
+  ["accesorios-en-resina", "/courses/pexels-thirdman-7256190.webp"],
+  ["el-rentable-negocio-de-la-sublimacion", "/courses/sublimacion-productor-banner-20261221.webp"],
   ["depilacion-profesional-con-cera", "/courses/pexels-john-giannis-tekeridis-21837-14256897.webp"],
   ["full-reposteria-desde-cero", "/courses/pexels-klayfe-873653.webp"],
   ["velas-artesanales-para-emprender", "/courses/pexels-yankrukov-7234520.webp"],
