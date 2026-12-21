@@ -10,11 +10,11 @@ export default function ThemeToggle() {
       className="theme-toggle"
       type="button"
       onClick={toggleTheme}
-      aria-label={`Activar ${nextTheme === "dark" ? "modo nocturno" : "modo día"}`}
-      title={nextTheme === "dark" ? "Activar modo nocturno" : "Activar modo día"}
+      aria-label={`Activar ${nextTheme === "dark" ? "Night" : "Light"}`}
+      title={nextTheme === "dark" ? "Activar Night" : "Activar Light"}
     >
       {theme === "dark" ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
-      <span>{theme === "dark" ? "Light" : "Dark"}</span>
+      <span>{theme === "dark" ? "Light" : "Night"}</span>
     </button>
   );
 }

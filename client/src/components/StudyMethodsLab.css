@@ -821,3 +821,19 @@
     font-size: 6px;
   }
 }
+
+
+/* Theme coherence for descriptions, Journal and Archive surfaces. */
+.resources-page .resource-hook { color: #a7473f; font-weight: 600; }
+.resources-page .resource-description, .resources-page .resource-why { color: rgba(23,23,23,.62); font-weight: 400; }
+.study-methods-lede, .study-methods-guide button small, .method-detail-head > p, .journal-steps p, .archive-sources div > span, .archive-sources p { color: rgba(23,23,23,.62); font-weight: 400; }
+html.dark .study-methods-section { border-color: rgba(244,240,231,.2); }
+html.dark .study-methods-lede, html.dark .study-methods-guide button, html.dark .study-methods-guide button small, html.dark .method-detail-head > span:first-child, html.dark .method-detail-head > p, html.dark .journal-steps p, html.dark .archive-sources div > span, html.dark .archive-sources p, html.dark .journal-copy-bar span, html.dark .archive-summary { color: rgba(244,240,231,.66); }
+html.dark .study-methods-copy h1, html.dark .method-detail-head > strong, html.dark .journal-steps strong, html.dark .archive-sources strong { color: #f4f0e7; }
+html.dark .study-methods-lede, html.dark .method-detail-head, html.dark .journal-steps li, html.dark .archive-sources li { border-color: rgba(244,240,231,.22); }
+html.dark .methods-window-body, html.dark .methods-window-tabs button, html.dark .methods-window-dots { color: #f4f0e7; background-color: rgba(35,35,35,.86); border-color: rgba(244,240,231,.3); }
+html.dark .methods-window-tabs button.is-active { color: #ed9d69; background-color: rgba(55,45,42,.92); }
+html.dark .journal-copy-bar { border-color: rgba(244,240,231,.25); background: rgba(23,23,23,.88); }
+html.dark .journal-copy-bar button { border-color: #f4f0e7; color: #f4f0e7; }
+html.dark .journal-copy-bar button:hover { background: #f4f0e7; color: #171717; }
+html.dark .archive-sources a { color: #f4f0e7; }
