@@ -45,14 +45,14 @@ const catalogCovers = [
   ["administracion-de-taller", "/courses/administracion-taller-v20260930.webp"],
   ["sistemas-de-seguridad-total", "/courses/seguridad-automotriz-v20260930.webp"],
   ["accesorios-en-resina", "/courses/accesorios-resina-v20260927.webp"],
-  ["depilacion-profesional-con-cera", "/courses/depilacion-cera-v20260930.webp"],
+  ["depilacion-profesional-con-cera", "/courses/pexels-n-voitkevich-5128227.webp"],
 ] as const;
 
 const detailCovers = [
   ["administracion-de-taller", "/courses/administracion-taller-v20260930.webp"],
   ["sistemas-de-seguridad-total", "/courses/seguridad-automotriz-v20260930.webp"],
   ["accesorios-en-resina", "/courses/accesorios-resina-interior-v20260930.webp"],
-  ["depilacion-profesional-con-cera", "/courses/depilacion-cera-v20260930.webp"],
+  ["depilacion-profesional-con-cera", "/courses/pexels-john-giannis-tekeridis-21837-14256897.webp"],
   ["full-reposteria-desde-cero", "/courses/pexels-klayfe-873653.webp"],
   ["velas-artesanales-para-emprender", "/courses/pexels-yankrukov-7234520.webp"],
   ["ploteo-decorativo-deco-wrap", "/courses/deco-wrap-banner.webp"],
