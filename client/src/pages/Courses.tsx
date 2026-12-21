@@ -36,9 +36,7 @@ export default function Courses() {
       <section className="courses-list" aria-label={language === "en" ? "All courses" : "Todos los cursos"}>
         {visible.map((course, index) => {
           const localized = language === "en" ? courseEnglish[course.slug] : course;
-          const imageClass = course.slug === "el-rentable-negocio-de-la-sublimacion"
-            ? " course-catalog-card--sublimation"
-            : course.slug === "car-detailing"
+          const imageClass = course.slug === "car-detailing"
               ? " course-catalog-card--car-detailing"
               : "";
           return (
