@@ -39,8 +39,8 @@ const expected = [
 
 const catalogCovers = [
   ["piezas-decorativas-en-cemento", "/courses/piezas-cemento-v20260927.webp"],
-  ["full-reposteria-desde-cero", "/courses/full-reposteria-v20260930.webp"],
-  ["velas-artesanales-para-emprender", "/courses/velas-artesanales-v20260927.webp"],
+  ["full-reposteria-desde-cero", "/courses/pexels-tuti-isnawati-2160809826-41764589.webp"],
+  ["velas-artesanales-para-emprender", "/courses/pexels-vlada-karpovich-6755796.webp"],
   ["ploteo-decorativo-deco-wrap", "/courses/deco-wrap-cover.webp"],
   ["administracion-de-taller", "/courses/administracion-taller-v20260930.webp"],
   ["sistemas-de-seguridad-total", "/courses/seguridad-automotriz-v20260930.webp"],
@@ -53,8 +53,8 @@ const detailCovers = [
   ["sistemas-de-seguridad-total", "/courses/seguridad-automotriz-v20260930.webp"],
   ["accesorios-en-resina", "/courses/accesorios-resina-interior-v20260930.webp"],
   ["depilacion-profesional-con-cera", "/courses/depilacion-cera-v20260930.webp"],
-  ["full-reposteria-desde-cero", "/courses/full-reposteria-v20260930.webp"],
-  ["velas-artesanales-para-emprender", "/courses/velas-artesanales-interior-v20260930.webp"],
+  ["full-reposteria-desde-cero", "/courses/pexels-klayfe-873653.webp"],
+  ["velas-artesanales-para-emprender", "/courses/pexels-yankrukov-7234520.webp"],
   ["ploteo-decorativo-deco-wrap", "/courses/deco-wrap-banner.webp"],
 ] as const;
 
@@ -74,8 +74,9 @@ describe("Batch 3 course integration", () => {
   });
 
   it("publishes the revalidated courses and replaces unavailable vehicle wrapping", () => {
-    expect(PUBLIC_COURSES).toHaveLength(26);
-    expect(COURSES.filter(course => course.hidden)).toHaveLength(0);
+    expect(PUBLIC_COURSES).toHaveLength(25);
+    expect(COURSES.filter(course => course.hidden).map(course => course.slug)).toEqual(["japones-basico"]);
+    expect(getCourseBySlug("japones-basico")).toBeUndefined();
     for (const slug of ["el-rentable-negocio-de-la-sublimacion", "soy-barbero", "digital-profit-lab-academy", "ploteo-decorativo-deco-wrap"]) {
       expect(getCourseBySlug(slug)).toBeDefined();
     }
