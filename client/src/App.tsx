@@ -45,12 +45,11 @@ function Router() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider defaultTheme="light" switchable>
+      <ThemeProvider defaultTheme="light" switchable={false}>
         <LanguageProvider>
           <TooltipProvider>
             <Toaster />
             <Suspense fallback={<main className="route-loading" role="status">Cargando…</main>}><Router /></Suspense>
-            <ThemeToggle />
             <MetaPixelConsent />
           </TooltipProvider>
         </LanguageProvider>
