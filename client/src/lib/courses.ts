@@ -227,7 +227,7 @@ export const COURSES: Course[] = [
     longDescription: "No alcanza con calentar cera y aplicarla. La diferencia profesional está en saber qué usar, cómo aplicarlo, sobre qué piel y con qué protocolo. La formación reúne dos sistemas de depilación, práctica sobre modelos reales y criterios de higiene y seguridad.",
     officialUrl: "https://go.hotmart.com/J104803489M",
     status: "Curso disponible",
-    image: "/courses/depilacion-cera-v20260930.webp",
+    image: "/courses/pexels-n-voitkevich-5128227.webp",
     catalog: { title: "Depilación Profesional con Cera", category: "Estética · Servicios", description: "Aprendé depilación con método, higiene y aplicación profesional." },
   },
   {
