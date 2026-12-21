@@ -19,7 +19,8 @@ const expected = [
     mode: MODE_TWO,
     landing: "https://go.hotmart.com/C107732309U",
     final: "https://go.hotmart.com/C107732309U?ap=5fb6",
-    image: "/courses/soy-barbero-corte.webp",
+    image: "/courses/pexels-zvolskiy-1805600.webp",
+    detailImage: "/courses/pexels-th2city-1813272.webp",
   },
   {
     slug: "japones-basico",

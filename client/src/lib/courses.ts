@@ -311,7 +311,7 @@ export const COURSES: Course[] = [
     officialUrl: "https://go.hotmart.com/C107732309U",
     orderBumpUrl: "https://go.hotmart.com/C107732309U?ap=5fb6",
     status: "Curso disponible",
-    image: "/courses/soy-barbero-corte.webp",
+    image: "/courses/pexels-zvolskiy-1805600.webp",
     catalog: { title: "Soy Barbero", category: "Oficios · Skills", description: "Una formación de barbería que conecta técnica, práctica y desarrollo profesional." },
   },
   {
