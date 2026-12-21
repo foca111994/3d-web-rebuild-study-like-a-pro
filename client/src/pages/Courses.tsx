@@ -36,8 +36,13 @@ export default function Courses() {
       <section className="courses-list" aria-label={language === "en" ? "All courses" : "Todos los cursos"}>
         {visible.map((course, index) => {
           const localized = language === "en" ? courseEnglish[course.slug] : course;
+          const imageClass = course.slug === "el-rentable-negocio-de-la-sublimacion"
+            ? " course-catalog-card--sublimation"
+            : course.slug === "car-detailing"
+              ? " course-catalog-card--car-detailing"
+              : "";
           return (
-          <article className="course-catalog-card" key={course.id}>
+          <article className={`course-catalog-card${imageClass}`} key={course.id}>
             <div className="course-catalog-number">{String(courses.indexOf(course) + 1).padStart(2, "0")}</div>
             {course.image ? <img src={course.image} alt={language === "en" ? `Cover of ${localized.title}` : `Portada de ${localized.title}`} loading={index < 2 ? "eager" : "lazy"} /> : <div className="course-catalog-image-placeholder" role="img" aria-label={language === "en" ? "Official course preview unavailable" : "Vista previa oficial no disponible"}><span>{language === "en" ? "Official preview pending" : "Vista previa oficial pendiente"}</span></div>}
             <div className="course-catalog-copy">

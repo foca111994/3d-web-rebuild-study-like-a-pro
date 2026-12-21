@@ -751,6 +751,8 @@ button { cursor: pointer; }
 .course-catalog-card { display: grid; grid-template-columns: 55px minmax(280px, .9fr) minmax(320px, 1.1fr); gap: clamp(22px, 4vw, 72px); align-items: center; padding: 34px 0; border-bottom: 1px solid #171717; }
 .course-catalog-number { align-self: start; color: #bd463d; font: 700 10px/1 "IBM Plex Mono", monospace; letter-spacing: .12em; }
 .course-catalog-card img { width: 100%; aspect-ratio: 16 / 9.6; object-fit: cover; background: #ddd; filter: saturate(.92) contrast(1.02); }
+.course-catalog-card--sublimation img { aspect-ratio: 1 / 1; object-fit: contain; object-position: center; }
+.course-catalog-card--car-detailing img { object-fit: contain; object-position: center; background: #171717; }
 .course-catalog-image-placeholder { display: grid; width: 100%; aspect-ratio: 16 / 9.6; place-items: center; border: 1px solid rgba(23,23,23,.18); background: #e9e7e2; color: rgba(23,23,23,.6); font: 700 9px/1.5 "IBM Plex Mono", monospace; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
 .course-catalog-copy > span { color: #bd463d; font: 700 9px/1 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; }
 .course-catalog-copy h2 { max-width: 640px; margin: 22px 0 14px; font: 620 clamp(2rem, 4vw, 4.5rem)/.9 "Space Grotesk", sans-serif; letter-spacing: -.065em; }
@@ -800,10 +802,15 @@ button { cursor: pointer; }
 .course-page .course-hero { min-height: 760px; isolation: isolate; }
 .course-page .course-hero-image { z-index: -3; width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) contrast(1.06); }
 .course-hero-shade { position: absolute; z-index: -2; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.91) 0%, rgba(0,0,0,.72) 48%, rgba(0,0,0,.22) 100%), linear-gradient(0deg, rgba(0,0,0,.7), transparent 54%); }
-.course-page--sublimation .course-hero { min-height: 1000px; align-items: start; padding-top: 105px; background: #080d1d; }
-.course-page--sublimation .course-hero-image { top: auto; bottom: 0; width: 100%; height: auto; aspect-ratio: 1254 / 405; object-fit: contain; filter: none; }
+.course-page--sublimation .course-page-nav { color: #171717; }
+.course-page--sublimation .course-hero { min-height: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; gap: clamp(34px, 5vw, 86px); padding-top: 118px; padding-bottom: 76px; background: #efefed; color: #171717; }
+.course-page--sublimation .course-hero-image { position: relative; inset: auto; z-index: 0; display: block; width: 100%; height: auto; aspect-ratio: 1254 / 405; object-fit: cover; filter: none; }
 .course-page--sublimation .course-hero-shade { background: none; }
-.course-page--sublimation .course-hero-copy { max-width: 1000px; }
+.course-page--sublimation .course-hero-copy { max-width: 760px; }
+.course-page--sublimation .course-hero-copy .mono-label, .course-page--sublimation .course-detail-category { color: #bd463d; }
+.course-page--sublimation .course-hero-copy > p:not(.mono-label):not(.course-detail-category) { color: rgba(23,23,23,.68); }
+.course-page--sublimation .course-hero h1 { color: #171717; }
+.course-page--sublimation .course-hero .detail-cta { color: #171717; }
 .course-page--sublimation .course-hero-number { display: none; }
 .course-page .course-hero-copy .mono-label, .course-page .course-detail-category { color: var(--course-accent); }
 .course-story, .course-audience, .course-videos, .course-includes, .course-program, .course-reading { padding: clamp(74px, 10vw, 145px) max(28px, calc((100% - 1180px) / 2)); }
@@ -860,7 +867,9 @@ button { cursor: pointer; }
 
 @media (max-width: 700px) {
   .course-page .course-hero { min-height: 720px; }
-  .course-page--sublimation .course-hero { min-height: 760px; padding-top: 90px; }
+  .course-page--sublimation .course-hero { grid-template-columns: 1fr; gap: 34px; padding-top: 92px; padding-bottom: 58px; }
+  .course-page--sublimation .course-hero-image { grid-row: 1; }
+  .course-page--sublimation .course-hero-copy { grid-row: 2; }
   .course-page .course-hero h1 { font-size: clamp(3.2rem, 15vw, 5.4rem); }
   .course-page .course-hero-number { display: none; }
   .course-story, .course-program, .course-reading { grid-template-columns: 1fr; }
