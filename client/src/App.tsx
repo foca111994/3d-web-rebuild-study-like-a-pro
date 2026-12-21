@@ -8,6 +8,7 @@ import { Route, Switch } from "wouter";
 import { lazy, Suspense } from "react";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import ThemeToggle from "./components/ThemeToggle";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import MetaPixelConsent from "./components/MetaPixelConsent";
 const CoursePage = lazy(() => import("./pages/CoursePage"));
@@ -44,11 +45,12 @@ function Router() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider defaultTheme="light">
+      <ThemeProvider defaultTheme="light" switchable>
         <LanguageProvider>
           <TooltipProvider>
             <Toaster />
             <Suspense fallback={<main className="route-loading" role="status">Cargando…</main>}><Router /></Suspense>
+            <ThemeToggle />
             <MetaPixelConsent />
           </TooltipProvider>
         </LanguageProvider>
