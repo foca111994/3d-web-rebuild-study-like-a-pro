@@ -54,7 +54,7 @@ export default function CoursePage() {
   const videoCount = (detail.videos?.length ?? 0) + (detail.previewVideos?.length ?? 0);
 
   return (
-    <main className={`course-page course-page--${isWarMode ? "ninja" : "start"}`}>
+    <main className={`course-page course-page--${isWarMode ? "ninja" : "start"}${course.slug === "el-rentable-negocio-de-la-sublimacion" ? " course-page--sublimation" : ""}`}>
       <header className="course-page-nav">
         <Link href={isWarMode ? "/ninja-mode" : "/start-smart"} className="course-back"><ArrowLeft size={15} /> {language === "en" ? "Back to mode" : "Volver al modo"}</Link>
         <Link href="/courses" className="course-catalog-link">{language === "en" ? "All courses" : "Todos los cursos"} <ExternalLink size={13} /></Link>
