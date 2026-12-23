@@ -849,4 +849,5 @@ html.dark .method-list-avatar, html.dark .method-identity { background: #514b44;
 html.dark .method-identity small { color: #f4d0c1; }
 html.dark .method-identity.is-interleaving { background: #514b44; }
 html.dark .method-list-copy small, html.dark .archive-sources small, html.dark .journal-steps li > span, html.dark .archive-source-number { color: #f2b399; }
+html.dark .study-methods-copy h1 em, html.dark .study-methods-copy .resources-eyebrow, html.dark .method-list-number, html.dark .study-methods-guide button.is-active strong, html.dark .study-methods-guide button.is-active > svg { color: #e98978; }
 html.dark .method-list-item:focus-visible, html.dark .methods-window-tabs button:focus-visible, html.dark .journal-copy-bar button:focus-visible { outline-color: #f2b399; }

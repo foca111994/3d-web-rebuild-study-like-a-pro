@@ -1025,6 +1025,9 @@ html.dark .course-page .course-inline-cta--light { border-color: #f4f0e7; color:
 html.dark .course-page .course-inline-cta--light:hover, html.dark .course-page .course-inline-cta--light:focus-visible { color: #171717; background: #f4f0e7; outline: 2px solid #f4f0e7; outline-offset: 3px; }
 html.dark .course-page .course-reading { background: #242424; color: #f4f0e7; }
 html.dark .course-page .course-reading-copy > p:not(.mono-label) { color: rgba(244,240,231,.68); }
+html.dark .course-page .course-reading-copy > a { color: #f4f0e7; }
+html.dark .course-page .course-reading h2 em { color: #e98978; }
+html.dark .course-page .course-reading iframe, html.dark .course-page .course-program iframe { border-color: rgba(244,240,231,.35); }
 html.dark .course-detail-footer { background: #0d2638; }
 html.dark .prototype-shell--white { --proto-ink: #f4f0e7; --proto-paper: #171717; background: #171717; color: #f4f0e7; }
 html.dark .prototype-shell--white .prototype-wordmark { background: #242424; border-color: #f4f0e7; }
