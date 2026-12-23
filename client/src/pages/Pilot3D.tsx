@@ -6,6 +6,7 @@ import { canPrefetchModel, scheduleModelWarmup, MOBILE_SCENE_QUERY } from "@/lib
 import { ContactLinks } from "@/components/InstagramLink";
 import LanguageToggle from "@/components/LanguageToggle";
 import { useLanguage } from "@/contexts/LanguageContext";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const TEXT_SWAP_DURATION = 150;
 
@@ -172,7 +173,7 @@ export default function Pilot3D() {
     <main className="pilot-page">
       <header className="pilot-header">
         <a href="/" className="pilot-brand" aria-label="Volver a Study Like a Pro"><img src="/brand/study-like-a-pro-sky.png" alt="Study Like a Pro" /></a>
-        <span className="pilot-title">Skills? Get 'Em</span>
+        <ThemeToggle />
         <div className="pilot-header-language"><LanguageToggle /></div>
       </header>
 

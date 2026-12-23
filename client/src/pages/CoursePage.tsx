@@ -7,6 +7,7 @@ import { getCourseBySlug, PUBLIC_COURSES } from "@/lib/courses";
 import NotFound from "@/pages/NotFound";
 import { courseDetailEnglish, courseEnglish } from "@/data/english";
 import { useLanguage } from "@/contexts/LanguageContext";
+import ThemeToggle from "@/components/ThemeToggle";
 
 function CourseVideo({ src, title, preview, playLabel, fallbackLabel }: {
   src?: string;
@@ -57,6 +58,7 @@ export default function CoursePage() {
     <main className={`course-page course-page--${isWarMode ? "ninja" : "start"}${course.slug === "el-rentable-negocio-de-la-sublimacion" ? " course-page--sublimation" : ""}`}>
       <header className="course-page-nav">
         <Link href={isWarMode ? "/ninja-mode" : "/start-smart"} className="course-back"><ArrowLeft size={15} /> {language === "en" ? "Back to mode" : "Volver al modo"}</Link>
+        <ThemeToggle />
         <Link href="/courses" className="course-catalog-link">{language === "en" ? "All courses" : "Todos los cursos"} <ExternalLink size={13} /></Link>
       </header>
       <section className="course-hero">

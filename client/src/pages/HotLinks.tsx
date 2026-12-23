@@ -5,6 +5,7 @@
 import { ArrowUpRight, ExternalLink, Instagram, Mail, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { MODE_ONE } from "@/lib/courses";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const START_SMART_COURSES = MODE_ONE;
 
@@ -18,6 +19,7 @@ export default function Home() {
       <div className="grain-layer" aria-hidden="true" />
 
       <header className="topbar">
+        <ThemeToggle />
         <a href="#top" className="mini-mark" aria-label="Study Like a Pro, volver al inicio">
           <span>SLP</span><b>/</b><span>01</span>
         </a>

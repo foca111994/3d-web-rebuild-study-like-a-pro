@@ -2,6 +2,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCcw, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { MODE_ONE, MODE_TWO } from "@/lib/courses";
+import ThemeToggle from "@/components/ThemeToggle";
 
 type Language = "es" | "en";
 
@@ -85,6 +86,7 @@ export default function Prototype() {
     <main className="prototype-shell prototype-shell--objects prototype-shell--white" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <header className="prototype-header">
         <a href="/" className="prototype-wordmark" aria-label="Study Like a Pro"><img src={LOGO_SKY} alt="Study Like a Pro" /><span>/ inventory</span></a>
+        <ThemeToggle />
         <div className="prototype-header-actions">
           <span className="prototype-meta" aria-live="polite">{String(activeIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}</span>
           <label className="prototype-language"><span className="sr-only">Seleccionar idioma</span><select value={language} onChange={(event) => { setLanguage(event.target.value as Language); setActiveIndex(0); setSelected(null); }} aria-label="Seleccionar idioma"><option value="es">ES</option><option value="en">EN</option></select></label>

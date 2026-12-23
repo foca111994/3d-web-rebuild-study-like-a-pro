@@ -837,3 +837,16 @@ html.dark .journal-copy-bar { border-color: rgba(244,240,231,.25); background: r
 html.dark .journal-copy-bar button { border-color: #f4f0e7; color: #f4f0e7; }
 html.dark .journal-copy-bar button:hover { background: #f4f0e7; color: #171717; }
 html.dark .archive-sources a { color: #f4f0e7; }
+html.dark .methods-window-body, html.dark .methods-window-tabs button, html.dark .methods-window-dots { background: #302d2a; box-shadow: inset 0 1px 0 rgba(244,240,231,.12), 0 8px 22px rgba(0,0,0,.15); }
+html.dark .methods-window-tabs button.is-active { background: #45403b; color: #f2b399; }
+html.dark .methods-panel-meta, html.dark .journal-copy-bar { background: rgba(42,40,38,.97); color: #cfc6ba; }
+html.dark .method-list-item { color: #f4f0e7; border-top-color: rgba(244,240,231,.2); }
+html.dark .method-list-item:hover { background: #3a3531; border-color: rgba(244,240,231,.4); }
+html.dark .method-list-item.is-selected { background: #4a3934; border-color: #e5a089; box-shadow: inset 0 0 0 1px rgba(244,240,231,.12); }
+html.dark .method-list-copy > span, html.dark .method-image-credit, html.dark .method-evidence-meta span { color: #d3ccc0; }
+html.dark .method-evidence-meta span { border-color: rgba(244,240,231,.3); }
+html.dark .method-list-avatar, html.dark .method-identity { background: #514b44; border-color: rgba(244,240,231,.35); color: #f4f0e7; box-shadow: none; }
+html.dark .method-identity small { color: #f4d0c1; }
+html.dark .method-identity.is-interleaving { background: #514b44; }
+html.dark .method-list-copy small, html.dark .archive-sources small, html.dark .journal-steps li > span, html.dark .archive-source-number { color: #f2b399; }
+html.dark .method-list-item:focus-visible, html.dark .methods-window-tabs button:focus-visible, html.dark .journal-copy-bar button:focus-visible { outline-color: #f2b399; }

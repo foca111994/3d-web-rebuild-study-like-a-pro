@@ -5,6 +5,7 @@ import { ContactLinks } from "@/components/InstagramLink";
 import StudyMethodsLab from "@/components/StudyMethodsLab";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { resourceEnglish } from "@/data/english";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const categories = [
   ["Todos", "All"], ["Estudio", "Study"], ["IA", "AI"], ["Diseño", "Design"], ["Coding", "Coding"],
@@ -38,6 +39,7 @@ export default function FreeResources() {
     <main className="resources-page">
       <header className="resources-header">
         <a href="/" className="resources-brand" aria-label={language === "en" ? "Back to home" : "Volver al inicio"}><img src="/brand/study-like-a-pro-sky.png" alt="Study Like a Pro" /><span>/ Free Resources</span></a>
+        <ThemeToggle />
         <a href="/pilot-3d" className="resources-back"><ArrowLeft size={16} /> Skills?</a>
       </header>
 

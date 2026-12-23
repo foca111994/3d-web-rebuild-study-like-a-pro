@@ -6,6 +6,7 @@ import { ArrowDown, ArrowUpRight, ExternalLink, Instagram, Mail, Menu, Pause, Pl
 import { useEffect, useRef, useState } from "react";
 import { MODE_ONE, MODE_TWO, type Course } from "@/lib/courses";
 import { courseEnglish } from "@/data/english";
+import ThemeToggle from "@/components/ThemeToggle";
 
 type Language = "es" | "en";
 
@@ -216,6 +217,7 @@ export default function Home() {
             </div>
 
             <header className="site-nav">
+              <ThemeToggle />
               <a href="#top" className="nav-brand" aria-label="Study Like a Pro, volver al inicio">
                 <span className="nav-brand-serial">SLP <b>/</b> 01</span>
                 <img src={LOGO_SKY} alt="Study Like a Pro" />

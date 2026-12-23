@@ -1,10 +1,12 @@
 import React, { createContext, useEffect, useMemo, useState, useContext } from "react";
 
 type Theme = "light" | "dark";
+export type ThemeMode = Theme | "system";
 
 interface ThemeContextType {
   theme: Theme;
-  toggleTheme: () => void;
+  mode: ThemeMode;
+  setMode: (mode: ThemeMode) => void;
   switchable: boolean;
 }
 
@@ -21,12 +23,15 @@ export function ThemeProvider({
   defaultTheme = "light",
   switchable = true,
 }: ThemeProviderProps) {
-  const getSystemTheme = () => (typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : defaultTheme) as Theme;
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === "undefined") return defaultTheme;
+  const [mode, setModeState] = useState<ThemeMode>(() => {
+    if (typeof window === "undefined") return "system";
     const stored = window.localStorage.getItem("theme");
-    return stored === "light" || stored === "dark" ? stored : getSystemTheme();
+    return stored === "light" || stored === "dark" ? stored : "system";
   });
+  const [systemTheme, setSystemTheme] = useState<Theme>(() =>
+    typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : defaultTheme
+  );
+  const theme = mode === "system" ? systemTheme : mode;
 
   useEffect(() => {
     const root = document.documentElement;
@@ -36,25 +41,23 @@ export function ThemeProvider({
       root.classList.remove("dark");
     }
 
-  }, [theme, switchable]);
+  }, [theme]);
 
   useEffect(() => {
     if (!switchable || typeof window === "undefined") return;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const stored = window.localStorage.getItem("theme");
-    if (stored === "light" || stored === "dark") return;
-    const syncSystemTheme = (event: MediaQueryListEvent) => setTheme(event.matches ? "dark" : defaultTheme);
+    const syncSystemTheme = (event: MediaQueryListEvent) => setSystemTheme(event.matches ? "dark" : defaultTheme);
     media.addEventListener?.("change", syncSystemTheme);
     return () => media.removeEventListener?.("change", syncSystemTheme);
   }, [defaultTheme, switchable]);
 
-  const toggleTheme = () => {
-    const next = theme === "light" ? "dark" : "light";
-    setTheme(next);
-    window.localStorage.setItem("theme", next);
+  const setMode = (next: ThemeMode) => {
+    setModeState(next);
+    if (next === "system") window.localStorage.removeItem("theme");
+    else window.localStorage.setItem("theme", next);
   };
 
-  const value = useMemo(() => ({ theme, toggleTheme, switchable }), [theme, switchable]);
+  const value = useMemo(() => ({ theme, mode, setMode, switchable }), [theme, mode, switchable]);
 
   return (
     <ThemeContext.Provider value={value}>

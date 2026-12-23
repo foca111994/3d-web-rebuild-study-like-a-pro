@@ -4,6 +4,7 @@ import { ContactLinks } from "@/components/InstagramLink";
 import { courses } from "@/data/courses";
 import { courseEnglish } from "@/data/english";
 import { useLanguage } from "@/contexts/LanguageContext";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const categories = ["Todos", ...Array.from(new Set(courses.map((course) => course.category)))];
 
@@ -16,6 +17,7 @@ export default function Courses() {
     <main className="courses-page">
       <header className="resources-header">
         <a href="/" className="resources-brand" aria-label={language === "en" ? "Back to home" : "Volver al inicio"}><img src="/brand/study-like-a-pro-sky.png" alt="Study Like a Pro" /><span>/ Courses</span></a>
+        <ThemeToggle />
         <a href="/pilot-3d" className="resources-back"><ArrowLeft size={16} /> Skills?</a>
       </header>
 

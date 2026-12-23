@@ -1,20 +1,21 @@
 import { Moon, Sun } from "lucide-react";
-import { useTheme } from "@/contexts/ThemeContext";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { useTheme, type ThemeMode } from "@/contexts/ThemeContext";
+
+const modes: ThemeMode[] = ["system", "light", "dark"];
 
 export default function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
-  const nextTheme = theme === "dark" ? "light" : "dark";
+  const { mode, setMode } = useTheme();
+  const { language } = useLanguage();
+  const labels = language === "en" ? ["Automatic theme", "Light theme", "Dark theme"] : ["Tema automático", "Tema claro", "Tema oscuro"];
 
   return (
-    <button
-      className="theme-toggle"
-      type="button"
-      onClick={toggleTheme}
-      aria-label={`Activar ${nextTheme === "dark" ? "Night" : "Light"}`}
-      title={nextTheme === "dark" ? "Activar Night" : "Activar Light"}
-    >
-      {theme === "dark" ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
-      <span>{theme === "dark" ? "Light" : "Night"}</span>
-    </button>
+    <div className="theme-toggle" role="group" aria-label={language === "en" ? "Appearance" : "Apariencia"}>
+      {modes.map((option, index) => (
+        <button type="button" key={option} onClick={() => setMode(option)} aria-label={labels[index]} title={labels[index]} aria-pressed={mode === option}>
+          {option === "system" ? <span aria-hidden="true">A</span> : option === "light" ? <Sun size={14} aria-hidden="true" /> : <Moon size={14} aria-hidden="true" />}
+        </button>
+      ))}
+    </div>
   );
 }

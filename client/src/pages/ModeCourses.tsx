@@ -3,6 +3,7 @@ import { ContactLinks } from "@/components/InstagramLink";
 import { MODE_ONE, MODE_TWO, type Course } from "@/lib/courses";
 import { courseEnglish } from "@/data/english";
 import { useLanguage, type Language } from "@/contexts/LanguageContext";
+import ThemeToggle from "@/components/ThemeToggle";
 
 function ModeRow({ course, index, language }: { course: Course; index: number; language: Language }) {
   const localized = language === "en" ? courseEnglish[course.slug] : course;
@@ -35,6 +36,7 @@ function ModeCoursesPage({ mode, courses }: { mode: "start" | "ninja"; courses: 
     <main className={`mode-courses-page mode-courses-page--${mode}`}>
       <header className="mode-courses-header">
         <a href="/" className="mode-courses-brand" aria-label={language === "en" ? "Back to home" : "Volver al inicio"}><img src="/brand/study-like-a-pro-sky.png" alt="Study Like a Pro" /><span>/ {start ? "Start Smart" : "Ninja Mode"}</span></a>
+        <ThemeToggle />
         <a href="/pilot-3d"><ArrowLeft size={16} /> Skills?</a>
       </header>
       <section className="mode-courses-hero">
