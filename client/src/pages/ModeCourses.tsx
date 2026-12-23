@@ -7,7 +7,7 @@ import { useLanguage, type Language } from "@/contexts/LanguageContext";
 function ModeRow({ course, index, language }: { course: Course; index: number; language: Language }) {
   const localized = language === "en" ? courseEnglish[course.slug] : course;
   return (
-    <article className="mode-course-row">
+    <article className={`mode-course-row${course.slug === "el-rentable-negocio-de-la-sublimacion" ? " mode-course-row--sublimation" : ""}`}>
       <span className="mode-course-number">{String(index + 1).padStart(2, "0")}</span>
       {course.image ? <img src={course.image} alt={language === "en" ? `Cover of ${localized.title}` : `Portada de ${localized.title}`} loading={index < 2 ? "eager" : "lazy"} /> : <div className="mode-course-image-placeholder" role="img" aria-label={language === "en" ? "Official course preview unavailable" : "Vista previa oficial no disponible"}><span>{language === "en" ? "Official preview pending" : "Vista previa oficial pendiente"}</span></div>}
       <div>
