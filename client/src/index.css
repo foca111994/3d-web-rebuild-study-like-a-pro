@@ -43,6 +43,7 @@
 .mode-course-number, .mode-course-category { color: var(--mode-accent); font: 700 9px/1 "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
 .mode-course-number { align-self: start; }
 .mode-course-row img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--mode-line); filter: saturate(.82); }
+.mode-course-row--sublimation img { aspect-ratio: 16 / 9.6; object-position: center top; }
 .mode-course-image-placeholder { display: grid; width: 100%; aspect-ratio: 16 / 10; place-items: center; border: 1px solid var(--mode-line); background: rgba(255,255,255,.035); color: var(--mode-soft); font: 700 9px/1.5 "IBM Plex Mono", monospace; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
 .mode-course-row h2 { max-width: 670px; margin: 22px 0 15px; font: 620 clamp(2.2rem, 4.7vw, 5rem)/.88 "Space Grotesk", sans-serif; letter-spacing: -.07em; }
 .mode-course-row p { max-width: 610px; margin: 0 0 30px; color: var(--mode-soft); font-size: 14px; line-height: 1.55; }
