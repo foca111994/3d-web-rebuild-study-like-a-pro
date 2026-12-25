@@ -810,6 +810,15 @@ button { cursor: pointer; }
 .course-story h2 em, .course-program h2 em { color: var(--red); font-style: normal; }
 .course-story > div:last-child { align-self: end; max-width: 610px; color: rgba(23,23,23,.68); font-size: 15px; line-height: 1.65; }
 .course-story-lede { color: #171717; font-size: clamp(1.45rem, 2.6vw, 2.35rem); line-height: 1.12; letter-spacing: -.035em; }
+.course-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.course-hero-copy .course-cta-row { margin-top: 28px; }
+.course-cta-row .course-inline-cta { margin-top: 0; }
+.course-share-button { min-height: 43px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 15px; border: 1px solid currentColor; background: transparent; color: inherit; font: 750 10px/1 "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; transition: transform .2s ease, color .2s ease, background .2s ease; }
+.course-share-button:hover, .course-share-button:focus-visible { transform: translateY(-2px); color: var(--course-accent, var(--red)); outline: none; }
+.course-share-button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.course-share-button--compact { min-height: 43px; }
+.course-final-cta .course-share-button { color: #f4eee4; }
+.course-final-cta .course-share-button:hover, .course-final-cta .course-share-button:focus-visible { color: #171717; background: #f4eee4; }
 .course-inline-cta { width: fit-content; margin-top: 34px; display: inline-flex; align-items: center; gap: 20px; padding: 14px 18px; border: 1px solid #171717; background: #171717; color: #f4eee4; font: 750 10px "IBM Plex Mono", monospace; letter-spacing: .1em; text-transform: uppercase; transition: transform .2s ease, background .2s ease; }
 .course-inline-cta:hover { transform: translateY(-2px); background: var(--course-accent); }
 .course-inline-cta--light { margin-top: 42px; border-color: #171717; background: transparent; color: #171717; }
@@ -869,6 +878,8 @@ button { cursor: pointer; }
   .course-program iframe { min-height: 520px; }
   .course-reading iframe { min-height: 560px; }
   .course-final-cta { padding: 90px 18px; }
+  .course-cta-row { align-items: stretch; }
+  .course-cta-row > a, .course-cta-row > button { flex: 1 1 auto; }
 }
 
 /* Ajustes de interfaz del inventario: información esencial, sin etiquetas auxiliares. */
