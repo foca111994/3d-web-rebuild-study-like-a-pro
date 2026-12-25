@@ -297,7 +297,7 @@ export const COURSES: Course[] = [
     officialUrl: "https://go.hotmart.com/S107732244J?dp=1",
     orderBumpUrl: "https://go.hotmart.com/S107732244J?ap=e714",
     status: "Curso disponible",
-    image: "/courses/costura-industrial.webp",
+    image: "/courses/costura-industrial-user-reference.jpg",
     catalog: { title: "Aprende Costura Industrial", category: "Oficios · Especialización", description: "Una formación técnica para comprender y producir prendas con método." },
   },
   {
@@ -384,7 +384,7 @@ export const COURSES: Course[] = [
 ];
 
 // Keep the editorial priority shared by the full catalogue and both mode rails.
-const FEATURED_ORDER = ["restauracion-artesanal-de-muebles", "panaderia-desde-cero", "electricidad-automotriz-basica", "digital-profit-lab-academy"];
+const FEATURED_ORDER = ["aprende-costura-industrial", "restauracion-artesanal-de-muebles", "panaderia-desde-cero", "electricidad-automotriz-basica", "digital-profit-lab-academy"];
 export const PUBLIC_COURSES = COURSES.filter((course) => !course.hidden).sort((a, b) => {
   const priority = (slug: string) => {
     const index = FEATURED_ORDER.indexOf(slug);
