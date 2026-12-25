@@ -228,7 +228,7 @@ function vitePluginCourseSharePages(): Plugin {
         const title = `${course.catalog.title} | Study Like a Pro`;
         const description = `${course.catalog.description} ${footerLine}.`;
         const canonicalUrl = `${siteUrl}/${course.slug}`;
-        const imageUrl = `${siteUrl}/social-previews/${course.slug}.jpg`;
+        const imageUrl = `${siteUrl}/social-previews/${course.slug}-black.jpg`;
         const page = template
           .replace(/<html lang="[^"]*">/, '<html lang="es">')
           .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
