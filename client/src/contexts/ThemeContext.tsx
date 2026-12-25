@@ -24,6 +24,7 @@ export function ThemeProvider({
   switchable = true,
 }: ThemeProviderProps) {
   const [mode, setModeState] = useState<ThemeMode>(() => {
+    if (!switchable) return defaultTheme;
     if (typeof window === "undefined") return "system";
     const stored = window.localStorage.getItem("theme");
     return stored === "light" || stored === "dark" ? stored : "system";
@@ -40,7 +41,6 @@ export function ThemeProvider({
     } else {
       root.classList.remove("dark");
     }
-
   }, [theme]);
 
   useEffect(() => {
@@ -52,6 +52,7 @@ export function ThemeProvider({
   }, [defaultTheme, switchable]);
 
   const setMode = (next: ThemeMode) => {
+    if (!switchable) return;
     setModeState(next);
     if (next === "system") window.localStorage.removeItem("theme");
     else window.localStorage.setItem("theme", next);

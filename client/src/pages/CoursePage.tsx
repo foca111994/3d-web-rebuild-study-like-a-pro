@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowUpRight, ExternalLink, Play } from "lucide-react";
 import { Link, useRoute } from "wouter";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ContactLinks } from "@/components/InstagramLink";
 import { courseDetails } from "@/data/courseDetails";
 import { getCourseBySlug, PUBLIC_COURSES } from "@/lib/courses";
@@ -44,6 +44,19 @@ export default function CoursePage() {
   const [, params] = useRoute<{ slug: string }>("/:slug");
   const course = params?.slug ? getCourseBySlug(params.slug) : undefined;
   const detail = course ? courseDetails[course.slug] : undefined;
+  useEffect(() => {
+    if (!course) return;
+    const title = `${course.catalog.title} | Study Like a Pro`;
+    const description = `${course.catalog.description} Study Like a Pro · skills reales para el mundo real.`;
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", `https://studylikeapro.art/${course.slug}`);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute("content", title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute("content", description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", `https://studylikeapro.art/${course.slug}`);
+  }, [course]);
   if (!course || !detail) return <NotFound />;
   const localizedCourse = language === "en" ? courseEnglish[course.slug] : course;
   const localizedDetail = language === "en" ? courseDetailEnglish[course.slug] : detail;

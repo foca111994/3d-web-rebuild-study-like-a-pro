@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { defineConfig, type Plugin, type ViteDevServer } from "vite";
 import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
+import { PUBLIC_COURSES } from "./client/src/lib/courses.ts";
 
 // =============================================================================
 // Manus Debug Collector - Vite Plugin
@@ -202,9 +203,57 @@ function vitePluginStorageProxy(): Plugin {
   };
 }
 
+function escapeHtml(value: string) {
+  return value.replace(/[&<>'"]/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    "'": "&#39;",
+    '"': "&quot;",
+  })[character] ?? character);
+}
+
+function vitePluginCourseSharePages(): Plugin {
+  return {
+    name: "course-share-pages",
+    apply: "build",
+    closeBundle() {
+      const distIndex = path.join(PROJECT_ROOT, "dist", "index.html");
+      if (!fs.existsSync(distIndex)) return;
+      const template = fs.readFileSync(distIndex, "utf-8");
+      const siteUrl = "https://studylikeapro.art";
+      const footerLine = "Study Like a Pro · skills reales para el mundo real";
+
+      for (const course of PUBLIC_COURSES.filter((item) => !item.hidden)) {
+        const title = `${course.catalog.title} | Study Like a Pro`;
+        const description = `${course.catalog.description} ${footerLine}.`;
+        const canonicalUrl = `${siteUrl}/${course.slug}`;
+        const imageUrl = course.image?.startsWith("http") ? course.image : `${siteUrl}${course.image ?? ""}`;
+        const page = template
+          .replace(/<html lang="[^"]*">/, '<html lang="es">')
+          .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
+          .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeHtml(description)}" />`)
+          .replace(/<meta property="og:title" content="[^"]*"\s*\/>/, `<meta property="og:title" content="${escapeHtml(title)}" />`)
+          .replace(/<meta property="og:description" content="[^"]*"\s*\/>/, `<meta property="og:description" content="${escapeHtml(description)}" />`)
+          .replace(/<meta property="og:url" content="[^"]*"\s*\/>/, `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`)
+          .replace(/<meta property="og:image" content="[^"]*"\s*\/>/, `<meta property="og:image" content="${escapeHtml(imageUrl)}" />`)
+          .replace(/<meta name="twitter:title" content="[^"]*"\s*\/>/, `<meta name="twitter:title" content="${escapeHtml(title)}" />`)
+          .replace(/<meta name="twitter:description" content="[^"]*"\s*\/>/, `<meta name="twitter:description" content="${escapeHtml(description)}" />`)
+          .replace(/<meta name="twitter:image" content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${escapeHtml(imageUrl)}" />`)
+          .replace(/<meta property="og:site_name" content="[^"]*"\s*\/>/, '<meta property="og:site_name" content="Study Like a Pro" />')
+          .replace(/<link rel="canonical" href="[^"]*"\s*\/>/g, `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`);
+
+        const routeDirectory = path.join(PROJECT_ROOT, "dist", course.slug);
+        fs.mkdirSync(routeDirectory, { recursive: true });
+        fs.writeFileSync(path.join(routeDirectory, "index.html"), page, "utf-8");
+      }
+    },
+  };
+}
+
 // jsxLocPlugin injects HTML data attributes into React Three Fiber primitives,
 // which are Three.js objects rather than DOM elements and reject those props.
-const plugins = [react(), tailwindcss(), { ...vitePluginManusRuntime(), apply: "serve" as const }, vitePluginManusDebugCollector(), vitePluginStorageProxy()];
+const plugins = [react(), tailwindcss(), { ...vitePluginManusRuntime(), apply: "serve" as const }, vitePluginManusDebugCollector(), vitePluginStorageProxy(), vitePluginCourseSharePages()];
 
 export default defineConfig({
   plugins,
