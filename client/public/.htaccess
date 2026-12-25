@@ -1,4 +1,5 @@
 RewriteEngine On
+DirectoryIndex index.html
 
 # La carpeta /courses contiene imágenes, pero /courses es también una ruta React.
 # Esta excepción debe ir antes de la condición que excluye directorios físicos.
