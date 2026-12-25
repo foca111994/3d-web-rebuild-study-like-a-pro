@@ -5,6 +5,7 @@ import { courses } from "@/data/courses";
 import { courseEnglish } from "@/data/english";
 import { useLanguage } from "@/contexts/LanguageContext";
 import ShareCourseButton from "@/components/ShareCourseButton";
+import CourseCover from "@/components/CourseCover";
 
 const categories = ["Todos", ...Array.from(new Set(courses.map((course) => course.category)))];
 
@@ -45,7 +46,7 @@ export default function Courses() {
           return (
           <article className={`course-catalog-card${imageClass}`} key={course.id}>
             <div className="course-catalog-number">{String(courses.indexOf(course) + 1).padStart(2, "0")}</div>
-            {course.image ? <img src={course.image} alt={language === "en" ? `Cover of ${localized.title}` : `Portada de ${localized.title}`} loading={index < 2 ? "eager" : "lazy"} /> : <div className="course-catalog-image-placeholder" role="img" aria-label={language === "en" ? "Official course preview unavailable" : "Vista previa oficial no disponible"}><span>{language === "en" ? "Official preview pending" : "Vista previa oficial pendiente"}</span></div>}
+            {course.image ? <CourseCover src={course.image} alt={language === "en" ? `Cover of ${localized.title}` : `Portada de ${localized.title}`} loading={index < 2 ? "eager" : "lazy"} /> : <div className="course-catalog-image-placeholder" role="img" aria-label={language === "en" ? "Official course preview unavailable" : "Vista previa oficial no disponible"}><span>{language === "en" ? "Official preview pending" : "Vista previa oficial pendiente"}</span></div>}
             <div className="course-catalog-copy">
               <span>{localized.category}</span>
               <h2>{localized.title}</h2>
