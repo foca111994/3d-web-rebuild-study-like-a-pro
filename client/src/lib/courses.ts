@@ -65,7 +65,7 @@ export const COURSES: Course[] = [
     longDescription: "De la inspiración al resultado: nudos, proyectos y práctica guiada en un solo lugar. Un espacio para aprender haciendo y convertir una idea manual en una skill concreta.",
     officialUrl: "https://go.hotmart.com/B104803495T?ap=8974",
     status: "Curso disponible",
-    image: "/courses/macrame-card-clean-20261221.webp",
+    image: "/courses/academia-del-macrame-user-reference.jpg",
     catalog: { title: "Academia del Macramé", category: "Manualidades · Creatividad", description: "Nudos, proyectos y práctica guiada para transformar inspiración en resultados." },
     featured: true,
   },
@@ -351,7 +351,7 @@ export const COURSES: Course[] = [
     longDescription: "Un recorrido por la madera y la restauración artesanal para comprender materiales, reconocer problemas y trabajar en la recuperación de muebles. La formación del Instituto Superior ISE organiza el aprendizaje en cuatro módulos online, a tu ritmo.",
     officialUrl: "https://go.hotmart.com/P108849843H",
     status: "Curso disponible",
-    image: "/courses/restauracion-muebles-card-v20261209.webp",
+    image: "/courses/restauracion-artesanal-de-muebles-user-reference.jpg",
     catalog: { title: "Restauración Artesanal de Muebles", category: "Oficios · Restauración", description: "Una ruta para comprender materiales y recuperar muebles con práctica artesanal." },
   },
   {
@@ -364,7 +364,7 @@ export const COURSES: Course[] = [
     longDescription: "Aprendé las bases de la panadería desde casa: organización del área de trabajo, harinas, levaduras, amasado y fermentación. Una introducción práctica que también plantea cómo transformar lo aprendido en un pequeño emprendimiento.",
     officialUrl: "https://go.hotmart.com/W108849881I",
     status: "Curso disponible",
-    image: "/courses/panaderia-banner-v20261209.webp",
+    image: "/courses/panaderia-desde-cero-user-reference.jpg",
     catalog: { title: "Panadería desde cero", category: "Gastronomía · Oficios", description: "Ingredientes, amasado y fermentación para aprender el oficio desde las bases." },
   },
   {
