@@ -224,11 +224,7 @@ function vitePluginCourseSharePages(): Plugin {
       const siteUrl = "https://studylikeapro.art";
       const footerLine = "Study Like a Pro · skills reales para el mundo real";
 
-      for (const course of PUBLIC_COURSES.filter((item) => !item.hidden)) {
-        const title = `${course.catalog.title} | Study Like a Pro`;
-        const description = `${course.catalog.description} ${footerLine}.`;
-        const canonicalUrl = `${siteUrl}/${course.slug}`;
-        const imageUrl = `${siteUrl}/social-previews/${course.slug}-red.jpg`;
+      const writeSharePage = ({ title, description, canonicalUrl, imageUrl, route }: { title: string; description: string; canonicalUrl: string; imageUrl: string; route: string }) => {
         const page = template
           .replace(/<html lang="[^"]*">/, '<html lang="es">')
           .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
@@ -242,11 +238,26 @@ function vitePluginCourseSharePages(): Plugin {
           .replace(/<meta name="twitter:image" content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${escapeHtml(imageUrl)}" />`)
           .replace(/<meta property="og:site_name" content="[^"]*"\s*\/>/, '<meta property="og:site_name" content="Study Like a Pro" />')
           .replace(/<link rel="canonical" href="[^"]*"\s*\/>/g, `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`);
-
-        const routeDirectory = path.join(PROJECT_ROOT, "dist", course.slug);
+        const routeDirectory = path.join(PROJECT_ROOT, "dist", route);
         fs.mkdirSync(routeDirectory, { recursive: true });
         fs.writeFileSync(path.join(routeDirectory, "index.html"), page, "utf-8");
+      };
+
+      for (const course of PUBLIC_COURSES.filter((item) => !item.hidden)) {
+        const title = `${course.catalog.title} | Study Like a Pro`;
+        const description = `${course.catalog.description} ${footerLine}.`;
+        const canonicalUrl = `${siteUrl}/${course.slug}`;
+        const imageUrl = `${siteUrl}/social-previews/${course.slug}-red.jpg`;
+        writeSharePage({ title, description, canonicalUrl, imageUrl, route: course.slug });
       }
+
+      writeSharePage({
+        title: "Free Resources | Study Like a Pro",
+        description: `Una vending machine de herramientas gratuitas para estudiar, crear y trabajar mejor. Entrá, elegí tu próxima herramienta y ponela a trabajar. ${footerLine}.`,
+        canonicalUrl: `${siteUrl}/free-resources`,
+        imageUrl: `${siteUrl}/social-previews/free-resources-red.jpg`,
+        route: "free-resources",
+      });
     },
   };
 }
