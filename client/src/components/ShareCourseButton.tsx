@@ -1,7 +1,7 @@
 import { Share2 } from "lucide-react";
 import { useState } from "react";
 
-const SHARE_VERSION = "share=20261225-red-v2";
+const SHARE_VERSION = "share=20261226-ribbon-v1";
 
 export default function ShareCourseButton({ title, slug }: { title: string; slug: string }) {
   const [copied, setCopied] = useState(false);

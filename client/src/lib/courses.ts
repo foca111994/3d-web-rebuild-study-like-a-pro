@@ -394,7 +394,23 @@ export const PUBLIC_COURSES = COURSES.filter((course) => !course.hidden).sort((a
 });
 
 export const MODE_ONE = PUBLIC_COURSES.filter((course) => course.level === "start-smart");
-export const MODE_TWO = PUBLIC_COURSES.filter((course) => course.level === "war-mode");
+const NINJA_ORDER = [
+  "el-rentable-negocio-de-la-sublimacion",
+  "aprende-costura-industrial",
+  "restauracion-artesanal-de-muebles",
+  "digital-profit-lab-academy",
+  "car-detailing",
+  "electricidad-automotriz-basica",
+];
+export const MODE_TWO = PUBLIC_COURSES
+  .filter((course) => course.level === "war-mode")
+  .sort((a, b) => {
+    const aIndex = NINJA_ORDER.indexOf(a.slug);
+    const bIndex = NINJA_ORDER.indexOf(b.slug);
+    const aPriority = aIndex === -1 ? NINJA_ORDER.length : aIndex;
+    const bPriority = bIndex === -1 ? NINJA_ORDER.length : bIndex;
+    return aPriority - bPriority;
+  });
 
 export function getCourseBySlug(slug: string) {
   return PUBLIC_COURSES.find((course) => course.slug === slug);
