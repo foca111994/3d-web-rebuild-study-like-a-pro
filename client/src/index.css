@@ -46,9 +46,14 @@
 .course-cover-frame > img { display: block; width: 100%; height: 100%; object-fit: cover; border: 1px solid var(--mode-line); filter: saturate(.82); }
 .course-cover-logo { position: absolute; z-index: 2; top: -12px; left: -18px; display: block; width: clamp(88px, 27%, 140px); background: transparent; transform: rotate(-10deg); transform-origin: center; pointer-events: none; }
 .course-cover-logo img { display: block; width: 100%; height: auto; border: 0; object-fit: contain; filter: none; }
-.course-cover-frame--sublimation .course-cover-logo { top: auto; right: auto; bottom: -10px; left: -18px; }
 .mode-course-row--sublimation .course-cover-frame { aspect-ratio: 16 / 9.6; background: #061936; }
 .mode-course-row--sublimation .course-cover-frame > img { object-fit: cover; object-position: center top; }
+.course-catalog-card, .mode-course-row { transition: transform .28s cubic-bezier(.2,.75,.25,1); }
+.course-catalog-card:hover, .course-catalog-card:focus-within, .mode-course-row:hover, .mode-course-row:focus-within { transform: translateY(-6px); }
+.course-catalog-card:active, .mode-course-row:active { transform: translateY(-3px); }
+.course-catalog-card .course-cover-logo, .mode-course-row .course-cover-logo { transition: transform .34s cubic-bezier(.2,.75,.25,1) .1s; }
+.course-catalog-card:hover .course-cover-logo, .course-catalog-card:focus-within .course-cover-logo, .mode-course-row:hover .course-cover-logo, .mode-course-row:focus-within .course-cover-logo { transform: translateY(-5px) rotate(-10deg); }
+.course-catalog-card:active .course-cover-logo, .mode-course-row:active .course-cover-logo { transform: translateY(-3px) rotate(-10deg); }
 .mode-course-image-placeholder { display: grid; width: 100%; aspect-ratio: 16 / 10; place-items: center; border: 1px solid var(--mode-line); background: rgba(255,255,255,.035); color: var(--mode-soft); font: 700 9px/1.5 "IBM Plex Mono", monospace; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
 .mode-course-row h2 { max-width: 670px; margin: 22px 0 15px; font: 620 clamp(2.2rem, 4.7vw, 5rem)/.88 "Space Grotesk", sans-serif; letter-spacing: -.07em; }
 .mode-course-row p { max-width: 610px; margin: 0 0 30px; color: var(--mode-soft); font-size: 14px; line-height: 1.55; }

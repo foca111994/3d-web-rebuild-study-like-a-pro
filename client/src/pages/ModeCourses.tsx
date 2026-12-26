@@ -11,7 +11,7 @@ function ModeRow({ course, index, language }: { course: Course; index: number; l
   return (
     <article className={`mode-course-row${course.slug === "el-rentable-negocio-de-la-sublimacion" ? " mode-course-row--sublimation" : ""}`}>
       <span className="mode-course-number">{String(index + 1).padStart(2, "0")}</span>
-      {course.image ? <CourseCover className={course.slug === "el-rentable-negocio-de-la-sublimacion" ? "course-cover-frame--sublimation" : ""} src={course.slug === "el-rentable-negocio-de-la-sublimacion" ? "/courses/sublimacion-productor-card-horizontal.webp" : course.image} alt={language === "en" ? `Cover of ${localized.title}` : `Portada de ${localized.title}`} loading={index < 2 ? "eager" : "lazy"} /> : <div className="mode-course-image-placeholder" role="img" aria-label={language === "en" ? "Official course preview unavailable" : "Vista previa oficial no disponible"}><span>{language === "en" ? "Official preview pending" : "Vista previa oficial pendiente"}</span></div>}
+      {course.image ? <CourseCover className={course.slug === "el-rentable-negocio-de-la-sublimacion" ? "course-cover-frame--sublimation" : ""} src={course.image} alt={language === "en" ? `Cover of ${localized.title}` : `Portada de ${localized.title}`} loading={index < 2 ? "eager" : "lazy"} /> : <div className="mode-course-image-placeholder" role="img" aria-label={language === "en" ? "Official course preview unavailable" : "Vista previa oficial no disponible"}><span>{language === "en" ? "Official preview pending" : "Vista previa oficial pendiente"}</span></div>}
       <div>
         <span className="mode-course-category">{localized.category}</span>
         <h2>{localized.title}</h2>
