@@ -68,7 +68,7 @@ export default function CoursePage() {
   const videoCount = (detail.videos?.length ?? 0) + (detail.previewVideos?.length ?? 0);
 
   return (
-    <main className={`course-page course-page--${isWarMode ? "ninja" : "start"}${course.slug === "el-rentable-negocio-de-la-sublimacion" ? " course-page--sublimation" : ""}`}>
+    <main className={`course-page course-page--${isWarMode ? "ninja" : "start"}${course.slug === "el-rentable-negocio-de-la-sublimacion" ? " course-page--sublimation" : ""}${course.slug === "beat-pro" ? " course-page--beat-pro" : ""}`}>
       <header className="course-page-nav">
         <Link href={isWarMode ? "/ninja-mode" : "/start-smart"} className="course-back"><ArrowLeft size={15} /> {language === "en" ? "Back to mode" : "Volver al modo"}</Link>
         <Link href="/courses" className="course-catalog-link">{language === "en" ? "All courses" : "Todos los cursos"} <ExternalLink size={13} /></Link>
@@ -76,7 +76,7 @@ export default function CoursePage() {
       <section className="course-hero">
         {detail.image && <img className="course-hero-image" src={detail.image} alt={language === "en" ? `Cover of ${localizedCourse.title}` : `Portada de ${localizedCourse.title}`} />}
         {detail.image && <div className="course-hero-shade" />}
-        <div className="course-hero-copy"><p className="mono-label">{modeName} / {modeLabel}</p><p className="course-detail-category">{localizedCourse.category}</p><h1>{localizedCourse.title}</h1><p>{localizedDetail.eyebrow}</p><div className="course-cta-row"><a href={course.officialUrl} target="_blank" rel="noreferrer" className="detail-cta">{language === "en" ? "More about this skill" : "Más de este skill"} <ArrowUpRight size={17} /></a><ShareCourseButton title={localizedCourse.title} slug={course.slug} /></div></div>
+        <div className="course-hero-copy"><p className="mono-label">{modeName} / {modeLabel}</p><p className="course-detail-category">{localizedCourse.category}</p><h1>{localizedCourse.title}</h1><p>{localizedDetail.eyebrow}</p><div className="course-cta-row"><a href={course.officialUrl} target="_blank" rel="noreferrer" className="detail-cta">{language === "en" ? "More about this skill" : "Más de este skill"} <ArrowUpRight size={17} /></a><ShareCourseButton title={localizedCourse.title} slug={course.slug} /></div>{course.slug === "beat-pro" && <p className="course-affiliate-note">{language === "en" ? "Affiliate link: we may earn a commission at no extra cost to you." : "Link de afiliado: podemos recibir una comisión sin costo extra para vos."}</p>}</div>
         <span className="course-hero-number">{String(PUBLIC_COURSES.indexOf(course) + 1).padStart(2, "0")}</span>
       </section>
       <section className="course-story"><div><p className="mono-label">/ {language === "en" ? "The idea" : "La propuesta"}</p><h2>{language === "en" ? <>A clear<br /><em>route.</em></> : <>Una ruta<br /><em>concreta.</em></>}</h2></div><div><p className="course-story-lede">{localizedCourse.longDescription}</p><p>{localizedCourse.description}</p></div></section>

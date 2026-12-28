@@ -4,6 +4,23 @@ export type CourseStudyResource = { src: string; title: string; description: str
 export type CourseDetail = { image?: string; eyebrow: string; audience: string[]; includes: string[]; pdf?: string; videos?: string[]; previewVideos?: CoursePreviewVideo[]; studyResource?: CourseStudyResource };
 
 export const courseDetails: Record<string, CourseDetail> = {
+  "beat-pro": {
+    image: "/courses/beat-pro-hero.webp",
+    eyebrow: "Tu idea tiene ritmo. Dale una estructura que se sostenga.",
+    audience: [
+      "Tenés ideas para hacer música, pero te cuesta convertirlas en un beat con dirección.",
+      "Querés entender pulso, subdivisión y compás en vez de acomodar sonidos a ciegas.",
+      "Tocás o producís y buscás una base rítmica más clara para practicar.",
+      "Preferís ejercicios aplicables a tus proyectos antes que teoría suelta."
+    ],
+    includes: [
+      "Fundamentos del ritmo, pulso, subdivisión, compás y groove.",
+      "Ejercicios prácticos para llevar lo aprendido a tus propias producciones.",
+      "Curso online para estudiar a tu ritmo, con acceso al contenido según el productor.",
+      "Comunidad para conectar y compartir el proceso con otros estudiantes.",
+      "Diploma de ByBeat Academy indicado en el material del productor."
+    ]
+  },
   "restauracion-artesanal-de-muebles": { image: "/courses/restauracion-muebles-hero.webp", eyebrow: "Dale una segunda vida a los muebles con técnica", audience: ["Querés aprender a recuperar muebles de forma artesanal.", "Te interesa comprender la madera y sus características.", "Buscás una ruta de estudio organizada en lugar de consejos sueltos.", "Querés avanzar a tu ritmo desde cualquier dispositivo."], includes: ["Cuatro módulos online de estudio a tu ritmo.", "Introducción a la madera, sus tipos y propiedades.", "Patologías, defectos y criterios para reconocer materiales.", "Material de estudio y evaluaciones en la plataforma del instituto."], videos: ["https://www.youtube-nocookie.com/embed/0gjvtAk7abY?rel=0&modestbranding=1&playsinline=1"] },
   "panaderia-desde-cero": { image: "/courses/panaderia-banner-v20261209.webp", eyebrow: "De los ingredientes al primer pan hecho por vos", audience: ["Querés empezar en panadería sin experiencia previa.", "Te interesa entender qué hace cada ingrediente.", "Buscás practicar amasado y fermentación paso a paso.", "Querés explorar la panadería como oficio o emprendimiento."], includes: ["Organización, limpieza e higiene del área de trabajo.", "Harinas, grasas, levaduras y otros ingredientes básicos.", "Amasado manual y en máquina.", "Prefermentos, fermentación y distintos tipos de masas."] },
   "electricidad-automotriz-basica": { image: "/courses/electricidad-automotriz-hero.webp", eyebrow: "Entendé la electricidad detrás del diagnóstico", audience: ["Trabajás con vehículos y necesitás bases eléctricas claras.", "Querés aprender a medir en vez de adivinar fallas.", "Buscás entender circuitos y componentes desde el principio.", "Te interesa avanzar hacia diagnósticos automotrices con más criterio."], includes: ["La materia y métodos para producir electricidad.", "Magnitudes y circuitos eléctricos.", "Mediciones con multímetro y pinza amperimétrica.", "Ley de Ohm, potencia, resistencias y circuitos mixtos.", "Circuitos de potencia del vehículo y conexión de relés."] },
