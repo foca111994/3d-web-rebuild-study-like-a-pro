@@ -7,6 +7,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { resourceEnglish } from "@/data/english";
 import ThemeToggle from "@/components/ThemeToggle";
 import ShareCourseButton from "@/components/ShareCourseButton";
+import FocusAudioLab from "@/components/FocusAudioLab";
 
 const categories = [
   ["Todos", "All"], ["Estudio", "Study"], ["IA", "AI"], ["Diseño", "Design"], ["Coding", "Coding"],
@@ -46,9 +47,10 @@ export default function FreeResources() {
       </header>
 
       <StudyMethodsLab />
+      <FocusAudioLab />
 
       <section className="resources-hero">
-        <p className="resources-eyebrow">02 / {language === "en" ? "Curated library" : "Biblioteca curada"}</p>
+        <p className="resources-eyebrow">03 / {language === "en" ? "Curated library" : "Biblioteca curada"}</p>
         <h1>{language === "en" ? "Free" : "Recursos"}<br /><em>{language === "en" ? "resources." : "gratuitos."}</em></h1>
         <div className="resources-intro">
           <p>{language === "en" ? "Useful tools to study, create and work better. We prioritize free access and no sign-up." : "Herramientas útiles para estudiar, crear y trabajar mejor. Priorizamos acceso gratuito y sin registro."}</p>
