@@ -25,7 +25,7 @@ function Dial({ label, value, min, max, step = 1, unit, onChange }: {
   </label>;
 }
 
-function drawWave(canvas: HTMLCanvasElement, analyser: AnalyserNode | null, playing: boolean) {
+function drawWave(canvas: HTMLCanvasElement, playing: boolean, phase: number, difference: number, volume: number) {
   const box = canvas.getBoundingClientRect();
   if (!box.width || !box.height) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -35,12 +35,12 @@ function drawWave(canvas: HTMLCanvasElement, analyser: AnalyserNode | null, play
   const context = canvas.getContext("2d");
   if (!context) return;
   context.clearRect(0, 0, width, height);
-  const samples = new Uint8Array(analyser?.frequencyBinCount ?? 1024);
-  if (playing && analyser) analyser.getByteTimeDomainData(samples);
   context.beginPath();
-  for (let i = 0; i < samples.length; i++) {
-    const x = i / (samples.length - 1) * width;
-    const y = playing ? (samples[i] / 255) * height : height / 2;
+  const cycles = 2.8 + difference / 30 * 1.8;
+  const amplitude = height * (0.16 + volume / 100 * 0.12);
+  for (let i = 0; i <= 160; i++) {
+    const x = i / 160 * width;
+    const y = height / 2 + (playing ? Math.sin(i / 160 * cycles * Math.PI * 2 - phase) * amplitude : 0);
     if (i === 0) context.moveTo(x, y);
     else context.lineTo(x, y);
   }
@@ -67,6 +67,7 @@ export default function FocusAudioLab() {
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
   const deadline = useRef(0);
+  const wavePhase = useRef(0);
 
   useEffect(() => {
     const instance = engine.current;
@@ -75,18 +76,26 @@ export default function FocusAudioLab() {
 
   useEffect(() => {
     let frame = 0;
-    const render = () => {
-      if (scope.current) drawWave(scope.current, engine.current.visualizer, playing);
-      if (trace.current) drawWave(trace.current, engine.current.visualizer, playing);
-      if (playing) frame = requestAnimationFrame(render);
+    let previous = 0;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const render = (now: number) => {
+      if (playing && !reducedMotion && previous) {
+        // Display the tone relationship as a slow visual envelope; raw 220 Hz
+        // samples alias on screen and flicker at an uncomfortable pace.
+        const cyclesPerSecond = 0.045 + (base - 100) / 400 * 0.055 + difference / 30 * 0.035;
+        wavePhase.current += Math.min((now - previous) / 1000, 0.05) * cyclesPerSecond * Math.PI * 2;
+      }
+      previous = now;
+      if (scope.current) drawWave(scope.current, playing, wavePhase.current, difference, volume);
+      if (trace.current) drawWave(trace.current, playing, wavePhase.current, difference, volume);
+      if (playing && !reducedMotion) frame = requestAnimationFrame(render);
     };
-    render();
+    frame = requestAnimationFrame(render);
     return () => cancelAnimationFrame(frame);
-  }, [playing, mode]);
+  }, [playing, base, difference, volume]);
 
   useEffect(() => {
     if (!playing) return;
-    deadline.current = Date.now() + remaining * 1000;
     const interval = window.setInterval(() => {
       const seconds = Math.max(0, Math.ceil((deadline.current - Date.now()) / 1000));
       setRemaining(seconds);
@@ -122,8 +131,10 @@ export default function FocusAudioLab() {
     setBusy(true);
     setError(false);
     try {
-      if (remaining === 0) setRemaining(duration * 60);
+      const nextRemaining = remaining || duration * 60;
+      if (remaining === 0) setRemaining(nextRemaining);
       await engine.current.start(base, difference);
+      deadline.current = Date.now() + nextRemaining * 1000;
       setPlaying(true);
     } catch {
       setError(true);
@@ -161,18 +172,17 @@ export default function FocusAudioLab() {
         <div className="focus-audio-photo" role="img" aria-label={en ? "Student wearing headphones and taking notes" : "Estudiante con auriculares tomando apuntes"}>
           <img src="/brand/study-like-a-pro-sky.png" alt="" aria-hidden="true" />
         </div>
-        <p className="focus-audio-index">02 / {en ? "AUDIO" : "AUDIO"}</p>
+        <p className="focus-audio-index">02 / AUDIO</p>
         <h2 id="focus-audio-title">{en ? "Ready to focus? Hit " : "Poné el foco en "}<em>play.</em></h2>
-        <p className="focus-audio-description">{en ? "Make your own stereo tones for a study or reading session. Hit play, adjust the controls, and listen at a comfortable volume." : "Creá tonos estéreo para acompañar una sesión de estudio o lectura. Tocá play, ajustá los controles y escuchá a un volumen cómodo."}</p>
+        <p className="focus-audio-description">{en ? "Create adjustable stereo tones for a study, reading or deep work session." : "Generá tonos estéreo ajustables para acompañar tus sesiones de estudio, lectura o trabajo profundo."}</p>
         <div className="focus-audio-settings">
           <div className="focus-mode-row"><span>{en ? "SOUND MODE" : "MODO DE SONIDO"}</span><div className="focus-mode-switch" role="group" aria-label={en ? "Sound mode" : "Modo de sonido"}>
             {(["focus", "calm", "manual"] as const).map((option) => <button type="button" key={option} aria-pressed={mode === option} onClick={() => chooseMode(option)}>{en ? { focus: "FOCUS", calm: "CALM", manual: "MANUAL" }[option] : { focus: "ENFOQUE", calm: "CALMA", manual: "MANUAL" }[option]}</button>)}
           </div></div>
           <div className="focus-readouts"><div><span>L</span><strong>{base} Hz</strong></div><div><span>R</span><strong>{base + difference} Hz</strong></div><canvas ref={trace} aria-hidden="true" /></div>
-          <div className="focus-setting-bottom"><span><Headphones size={21} />{en ? "Use headphones for stereo." : "Usá auriculares para escuchar en estéreo."}</span><div className="focus-timer" aria-label={en ? "Session timer" : "Temporizador de sesión"}><Timer size={17} /><button type="button" onClick={() => changeDuration(-1)} disabled={duration === durations[0]} aria-label={en ? "Shorter session" : "Acortar sesión"}>−</button><strong aria-live="off">{time}</strong><button type="button" onClick={() => changeDuration(1)} disabled={duration === durations[durations.length - 1]} aria-label={en ? "Longer session" : "Alargar sesión"}>+</button></div></div>
+          <div className="focus-setting-bottom"><span><Headphones size={21} />{en ? "Use headphones for stereo." : "Usá auriculares para escuchar en estéreo."}</span><div className="focus-timer" aria-label={en ? "Session timer" : "Temporizador de sesión"}><div className="focus-timer-display"><Timer size={17} /><button type="button" onClick={() => changeDuration(-1)} disabled={duration === durations[0]} aria-label={en ? "Shorter session" : "Acortar sesión"}>−</button><strong aria-live="off">{time}</strong><button type="button" onClick={() => changeDuration(1)} disabled={duration === durations[durations.length - 1]} aria-label={en ? "Longer session" : "Alargar sesión"}>+</button></div><button type="button" className="focus-timer-toggle" onClick={togglePlayback} disabled={busy} aria-label={en ? (playing ? "Pause session" : "Play or resume session") : (playing ? "Pausar sesión" : "Iniciar o reanudar sesión")} aria-pressed={playing}>{playing ? <Pause size={13} fill="currentColor" /> : <Play size={13} fill="currentColor" />}{en ? (playing ? "PAUSE TIMER" : "START TIMER") : (playing ? "PAUSAR TIEMPO" : "INICIAR TIEMPO")}</button></div></div>
         </div>
         {error && <p className="focus-audio-error" role="alert">{en ? "Audio couldn't start here. Check your browser's sound settings and try again." : "No se pudo iniciar el audio. Revisá el sonido del navegador e intentá de nuevo."}</p>}
-        <p className="focus-audio-note">{en ? "These are optional listening presets, not proven results. Keep the volume low." : "Estos modos son preferencias de escucha, no prometen resultados. Mantené el volumen bajo."}</p>
       </div>
     </div>
     <div className="focus-audio-footer"><span>/ {en ? "Resources" : "Recursos"}</span><span>{en ? "Based on MIT-licensed code" : "Código base con licencia MIT"} · <a href="/licenses/binaural-beat-generator.txt" target="_blank" rel="noreferrer">Emmanuel M.</a></span><button type="button" onClick={() => { engine.current.stop(); setPlaying(false); setRemaining(duration * 60); }}><RotateCcw size={12} />{en ? "RESET" : "REINICIAR"}</button></div>
