@@ -274,7 +274,6 @@ button { cursor: pointer; }
 .course-detail-category { margin: 0 0 14px; color: #ed9d69; font: 10px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .12em; }
 .course-hero h1 { max-width: 780px; margin: 0; font-size: clamp(3.4rem, 8vw, 8.8rem); line-height: .82; letter-spacing: -.08em; }
 .course-hero-copy > p:not(.mono-label):not(.course-detail-category) { max-width: 480px; margin: 28px 0; color: rgba(251, 248, 241, .78); font-size: 16px; line-height: 1.5; }
-.course-page .course-hero-copy > p.course-affiliate-note { max-width: 560px; margin: 16px 0 0; color: rgba(251,248,241,.68); font: 11px/1.55 "IBM Plex Mono", monospace; letter-spacing: .015em; }
 .detail-cta, .detail-text-link { display: inline-flex; align-items: center; gap: 10px; border: 1px solid currentColor; padding: 12px 17px; font: 10px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .08em; transition: transform .18s var(--ease-out), background .18s var(--ease-out), color .18s var(--ease-out); }
 .detail-cta:hover, .detail-cta:focus-visible { color: var(--ink); background: var(--paper-soft); transform: translateY(-3px); outline: none; }
 .course-hero-number { position: absolute; right: max(28px, calc((100% - 1320px) / 2)); bottom: 82px; color: #dd5649; font: 500 clamp(4rem, 10vw, 10rem) "IBM Plex Mono", monospace; opacity: .9; }

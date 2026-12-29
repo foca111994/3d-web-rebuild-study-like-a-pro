@@ -10,6 +10,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import MetaPixelConsent from "./components/MetaPixelConsent";
+import AffiliateDisclosure from "./components/AffiliateDisclosure";
 const CoursePage = lazy(() => import("./pages/CoursePage"));
 const Home = lazy(() => import("./pages/Home"));
 const HotLinks = lazy(() => import("./pages/HotLinks"));
@@ -50,6 +51,7 @@ export default function App() {
             <Toaster />
             <Suspense fallback={<main className="route-loading" role="status">Cargando…</main>}><Router /></Suspense>
             <MetaPixelConsent />
+            <AffiliateDisclosure />
           </TooltipProvider>
         </LanguageProvider>
       </ThemeProvider>

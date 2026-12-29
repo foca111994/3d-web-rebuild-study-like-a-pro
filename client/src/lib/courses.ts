@@ -30,19 +30,6 @@ export type Course = {
 
 export const COURSES: Course[] = [
   {
-    number: "27",
-    level: "start-smart",
-    category: "Música / producción",
-    title: "Beat Pro",
-    slug: "beat-pro",
-    description: "Ritmo, compás y groove para darle estructura a tus ideas musicales.",
-    longDescription: "Tenés ideas, abrís el proyecto y el beat no termina de caminar. Beat Pro propone empezar por la base: entender el pulso, las subdivisiones y el compás, y llevarlos a ejercicios y proyectos propios. Una ruta online para músicos y productores que quieren crear con más criterio, desde cero y a su ritmo.",
-    officialUrl: "https://go.hotmart.com/P109241664N",
-    status: "Ver disponibilidad",
-    image: "/courses/beat-pro-card.webp",
-    catalog: { title: "Beat Pro", category: "Música · Producción", description: "Del pulso al groove: aprendé a construir beats con una base rítmica clara." },
-  },
-  {
     number: "01",
     level: "war-mode",
     category: "Negocios & hobbies",
@@ -244,6 +231,19 @@ export const COURSES: Course[] = [
     catalog: { title: "Depilación Profesional con Cera", category: "Estética · Servicios", description: "Aprendé depilación con método, higiene y aplicación profesional." },
   },
   {
+    number: "27",
+    level: "start-smart",
+    category: "Música / producción",
+    title: "Beat Pro",
+    slug: "beat-pro",
+    description: "Ritmo, compás y groove para darle estructura a tus ideas musicales.",
+    longDescription: "Tenés ideas, abrís el proyecto y el beat no termina de caminar. Beat Pro propone empezar por la base: entender el pulso, las subdivisiones y el compás, y llevarlos a ejercicios y proyectos propios. Una ruta online para músicos y productores que quieren crear con más criterio, desde cero y a su ritmo.",
+    officialUrl: "https://go.hotmart.com/P109241664N",
+    status: "Ver disponibilidad",
+    image: "/courses/beat-pro-card.webp",
+    catalog: { title: "Beat Pro", category: "Música · Producción", description: "Del pulso al groove: aprendé a construir beats con una base rítmica clara." },
+  },
+  {
     number: "16",
     level: "start-smart",
     category: "Manualidades & creatividad",
@@ -397,7 +397,7 @@ export const COURSES: Course[] = [
 ];
 
 // Keep the editorial priority shared by the full catalogue and both mode rails.
-const FEATURED_ORDER = ["aprende-costura-industrial", "restauracion-artesanal-de-muebles", "panaderia-desde-cero", "electricidad-automotriz-basica", "beat-pro", "digital-profit-lab-academy"];
+const FEATURED_ORDER = ["aprende-costura-industrial", "restauracion-artesanal-de-muebles", "panaderia-desde-cero", "electricidad-automotriz-basica", "el-rentable-negocio-de-la-sublimacion", "digital-profit-lab-academy"];
 export const PUBLIC_COURSES = COURSES.filter((course) => !course.hidden).sort((a, b) => {
   const priority = (slug: string) => {
     const index = FEATURED_ORDER.indexOf(slug);
