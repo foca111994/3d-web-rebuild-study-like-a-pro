@@ -1,5 +1,14 @@
 # Third-party notices
 
+## Rain field recording
+
+`client/public/audio/pnw-rain-field-recording.mp3` is a 48-second mono loop edited
+from the high-quality public preview of [PNW rain perfect loop 114.wav](https://freesound.org/people/deadrobotmusic/sounds/549909/)
+by deadrobotmusic. The source is a recorded rain sound released under
+[Creative Commons CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+The edit selects a section, crossfades its loop seam and encodes it as MP3.
+The recording is loaded only when someone turns on the Rain control.
+
 ## Binaural Beat Generator
 
 The stereo tone graph in `client/src/lib/stereoToneEngine.ts` adapts the Web Audio approach of
