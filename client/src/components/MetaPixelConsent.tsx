@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
 import { useLanguage } from "@/contexts/LanguageContext";
+import AffiliateDisclosure from "./AffiliateDisclosure";
 import "./MetaPixelConsent.css";
 
 const PIXEL_ID = "912907324955977";
@@ -113,6 +114,7 @@ export default function MetaPixelConsent() {
       )}
       {consent !== null && !preferencesOpen && (
         <div className="slp-privacy-link-wrap">
+          <AffiliateDisclosure />
           <button type="button" className="slp-privacy-button" onClick={() => setPreferencesOpen(true)}>
             {spanish ? "Privacidad" : "Privacy"}
           </button>

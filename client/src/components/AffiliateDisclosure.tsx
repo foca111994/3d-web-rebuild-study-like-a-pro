@@ -32,9 +32,8 @@ export default function AffiliateDisclosure() {
             : "Study Like a Pro recommends third-party courses. Some links are affiliate links: if you buy through them, we may earn a commission. The course and purchase are handled on the producer’s platform."}</p>
         </div>
       )}
-      <button type="button" ref={triggerRef} className="slp-affiliate-trigger" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(!open)}>
-        <span>{spanish ? "Podemos recibir comisión por estos cursos" : "We may earn a commission on these courses"}</span>
-        <span className="slp-affiliate-info" aria-hidden="true">{open ? "−" : "+"}</span>
+      <button type="button" ref={triggerRef} className="slp-affiliate-trigger" aria-label={spanish ? "Comisiones: información sobre enlaces de afiliados" : "Commissions: affiliate link information"} aria-expanded={open} aria-controls={open ? panelId : undefined} onClick={() => setOpen(!open)}>
+        {spanish ? "Comisiones" : "Commissions"}
       </button>
     </aside>
   );

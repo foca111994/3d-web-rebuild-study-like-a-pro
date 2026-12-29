@@ -28,7 +28,8 @@
 
 .slp-privacy-link-wrap {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
   box-sizing: border-box;
   padding: 4px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
 }
@@ -36,7 +37,7 @@
 .slp-privacy-button {
   position: static;
   z-index: auto;
-  color: #555;
+  color: #888;
   background: transparent;
   border: 1px solid transparent;
   box-shadow: none;
@@ -45,7 +46,7 @@
   text-underline-offset: 2px;
 }
 
-.slp-privacy-button:hover { color: #202020; }
+.slp-privacy-button:hover { color: #ddd; }
 .slp-privacy-button:focus-visible { outline: 2px solid #a03d36; outline-offset: 2px; }
 
 @media (max-width: 480px) {
