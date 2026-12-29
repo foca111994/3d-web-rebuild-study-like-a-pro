@@ -16,6 +16,7 @@ export class StereoToneEngine {
 
   get isPlaying() { return this.oscillators.length > 0; }
   get visualizer() { return this.analyser; }
+  get audioTime() { return this.context?.currentTime ?? 0; }
 
   async start(base: number, difference: number) {
     if (this.isPlaying) return;

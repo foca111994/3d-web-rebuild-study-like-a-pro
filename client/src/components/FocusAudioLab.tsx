@@ -76,16 +76,18 @@ export default function FocusAudioLab() {
 
   useEffect(() => {
     let frame = 0;
-    let previous = 0;
+    let previousAudioTime = 0;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const render = (now: number) => {
-      if (playing && !reducedMotion && previous) {
-        // Display the tone relationship as a slow visual envelope; raw 220 Hz
-        // samples alias on screen and flicker at an uncomfortable pace.
-        const cyclesPerSecond = 0.045 + (base - 100) / 400 * 0.055 + difference / 30 * 0.035;
-        wavePhase.current += Math.min((now - previous) / 1000, 0.05) * cyclesPerSecond * Math.PI * 2;
+    const render = () => {
+      const audioTime = engine.current.audioTime;
+      if (playing && !reducedMotion && previousAudioTime) {
+        // The two continuous tones have no musical tempo. Visualize the
+        // frequency difference on the audio clock at a comfortable 1:96
+        // scale, capped so high settings cannot make the display flicker.
+        const cyclesPerSecond = Math.min(0.18, difference * (base / 220) / 96);
+        wavePhase.current += Math.min(audioTime - previousAudioTime, 0.05) * cyclesPerSecond * Math.PI * 2;
       }
-      previous = now;
+      previousAudioTime = audioTime;
       if (scope.current) drawWave(scope.current, playing, wavePhase.current, difference, volume);
       if (trace.current) drawWave(trace.current, playing, wavePhase.current, difference, volume);
       if (playing && !reducedMotion) frame = requestAnimationFrame(render);
