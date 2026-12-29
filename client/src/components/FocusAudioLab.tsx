@@ -2,6 +2,7 @@ import { Headphones, Pause, Play, RotateCcw, Timer } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { StereoToneEngine } from "@/lib/stereoToneEngine";
+import type { AmbientLayer } from "@/lib/ambientAudio";
 import "./FocusAudioLab.css";
 
 type Mode = "focus" | "calm" | "manual";
@@ -10,6 +11,13 @@ const presets: Record<Exclude<Mode, "manual">, { base: number; difference: numbe
   calm: { base: 180, difference: 6 },
 };
 const durations = [5, 15, 25, 45, 60];
+const ambientNames: Record<AmbientLayer, { es: string; en: string }> = {
+  rain: { es: "LLUVIA", en: "RAIN" },
+  ocean: { es: "MAR", en: "OCEAN" },
+  warm: { es: "RUIDO CÁLIDO", en: "WARM NOISE" },
+  beat: { es: "BEAT", en: "BEAT" },
+};
+const ambientLayers: AmbientLayer[] = ["rain", "ocean", "warm", "beat"];
 
 function Dial({ label, value, min, max, step = 1, unit, onChange }: {
   label: string; value: number; min: number; max: number; step?: number; unit: string;
@@ -61,6 +69,8 @@ export default function FocusAudioLab() {
   const [volume, setVolume] = useState(18);
   const [leftLevel, setLeftLevel] = useState(100);
   const [rightLevel, setRightLevel] = useState(100);
+  const [ambientLevels, setAmbientLevels] = useState<Record<AmbientLayer, number>>({ rain: 0, ocean: 0, warm: 0, beat: 0 });
+  const lastAmbientLevels = useRef<Record<AmbientLayer, number>>({ rain: 35, ocean: 35, warm: 30, beat: 25 });
   const [duration, setDuration] = useState(25);
   const [remaining, setRemaining] = useState(25 * 60);
   const [playing, setPlaying] = useState(false);
@@ -127,6 +137,12 @@ export default function FocusAudioLab() {
     if (playing) deadline.current = Date.now() + next * 60 * 1000;
   };
 
+  const changeAmbient = (layer: AmbientLayer, value: number) => {
+    setAmbientLevels((current) => ({ ...current, [layer]: value }));
+    if (value > 0) lastAmbientLevels.current[layer] = value;
+    engine.current.setAmbientLevel(layer, value);
+  };
+
   const togglePlayback = async () => {
     if (busy) return;
     if (playing) { engine.current.stop(); setPlaying(false); return; }
@@ -168,6 +184,24 @@ export default function FocusAudioLab() {
             <span>{en ? (playing ? "PAUSE" : "PLAY") : (playing ? "PAUSA" : "PLAY")}</span>
           </button>
         </div>
+        <div className="focus-ambient-board" aria-label={en ? "Optional sound layers" : "Capas de sonido opcionales"}>
+          <div className="focus-ambient-heading"><span>{en ? "SOUND LAYERS" : "CAPAS DE SONIDO"}</span><small>{en ? "MIX TO TASTE" : "MEZCLÁ A GUSTO"}</small></div>
+          <div className="focus-ambient-grid">
+            {ambientLayers.map((layer) => {
+              const value = ambientLevels[layer];
+              const label = ambientNames[layer][en ? "en" : "es"];
+              const angle = -130 + value / 100 * 260;
+              return <div className="focus-ambient-control" key={layer}>
+                <button type="button" className="focus-ambient-label" aria-pressed={value > 0} onClick={() => changeAmbient(layer, value > 0 ? 0 : lastAmbientLevels.current[layer])}>{label}<i aria-hidden="true" /></button>
+                <span className="focus-ambient-dial" style={{ "--dial-angle": `${angle}deg` } as CSSProperties}>
+                  <span className="focus-dial-marker" aria-hidden="true" />
+                  <input type="range" min="0" max="100" value={value} aria-label={en ? `${label} volume` : `Volumen de ${label.toLowerCase()}`} aria-valuetext={`${value}%`} onChange={(event) => changeAmbient(layer, Number(event.target.value))} />
+                </span>
+                <span className="focus-ambient-value">{value}%</span>
+              </div>;
+            })}
+          </div>
+        </div>
       </div>
 
       <div className="focus-audio-editorial">
@@ -184,6 +218,7 @@ export default function FocusAudioLab() {
           <div className="focus-readouts"><div><span>L</span><strong>{base} Hz</strong></div><div><span>R</span><strong>{base + difference} Hz</strong></div><canvas ref={trace} aria-hidden="true" /></div>
           <div className="focus-setting-bottom"><span><Headphones size={21} />{en ? "Use headphones for stereo." : "Usá auriculares para escuchar en estéreo."}</span><div className="focus-timer" aria-label={en ? "Session timer" : "Temporizador de sesión"}><div className="focus-timer-display"><Timer size={17} /><button type="button" onClick={() => changeDuration(-1)} disabled={duration === durations[0]} aria-label={en ? "Shorter session" : "Acortar sesión"}>−</button><strong aria-live="off">{time}</strong><button type="button" onClick={() => changeDuration(1)} disabled={duration === durations[durations.length - 1]} aria-label={en ? "Longer session" : "Alargar sesión"}>+</button></div><button type="button" className="focus-timer-toggle" onClick={togglePlayback} disabled={busy} aria-label={en ? (playing ? "Pause session" : "Play or resume session") : (playing ? "Pausar sesión" : "Iniciar o reanudar sesión")} aria-pressed={playing}>{playing ? <Pause size={13} fill="currentColor" /> : <Play size={13} fill="currentColor" />}{en ? (playing ? "PAUSE TIMER" : "START TIMER") : (playing ? "PAUSAR TIEMPO" : "INICIAR TIEMPO")}</button></div></div>
         </div>
+        <p className="focus-ambient-caption">{en ? "Rain, ocean and warm noise are generated here. The original 78 BPM beat has no recordings or samples." : "Lluvia, mar y ruido cálido se generan acá. El beat original de 78 BPM no usa grabaciones ni samples."}</p>
         {error && <p className="focus-audio-error" role="alert">{en ? "Audio couldn't start here. Check your browser's sound settings and try again." : "No se pudo iniciar el audio. Revisá el sonido del navegador e intentá de nuevo."}</p>}
       </div>
     </div>

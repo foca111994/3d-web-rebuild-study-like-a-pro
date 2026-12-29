@@ -3,6 +3,8 @@
  * Copyright (c) 2026 Emmanuel M. — MIT license; see THIRD_PARTY_NOTICES.md.
  * Generates sound locally with Web Audio; no recording or audio download is used.
  */
+import { AmbientAudio, type AmbientLayer } from "./ambientAudio";
+
 export class StereoToneEngine {
   private context: AudioContext | null = null;
   private master: GainNode | null = null;
@@ -10,6 +12,8 @@ export class StereoToneEngine {
   private leftGain: GainNode | null = null;
   private rightGain: GainNode | null = null;
   private oscillators: OscillatorNode[] = [];
+  private ambience: AmbientAudio | null = null;
+  private ambientLevels: Record<AmbientLayer, number> = { rain: 0, ocean: 0, warm: 0, beat: 0 };
   private volume = 18;
   private leftLevel = 100;
   private rightLevel = 100;
@@ -32,6 +36,8 @@ export class StereoToneEngine {
       merger.connect(this.analyser);
       this.analyser.connect(this.master);
       this.master.connect(this.context.destination);
+      this.ambience = new AmbientAudio(this.context, this.context.destination);
+      (Object.keys(this.ambientLevels) as AmbientLayer[]).forEach((layer) => this.ambience!.setLevel(layer, this.ambientLevels[layer]));
 
       this.leftGain = this.context.createGain();
       this.rightGain = this.context.createGain();
@@ -54,6 +60,12 @@ export class StereoToneEngine {
     right.start(now);
     this.master!.gain.cancelScheduledValues(now);
     this.master!.gain.setTargetAtTime(this.gainFor(this.volume), now, 0.08);
+    this.ambience?.resume();
+  }
+
+  setAmbientLevel(layer: AmbientLayer, value: number) {
+    this.ambientLevels[layer] = value;
+    this.ambience?.setLevel(layer, value);
   }
 
   setTones(base: number, difference: number) {
@@ -77,6 +89,7 @@ export class StereoToneEngine {
   }
 
   stop() {
+    this.ambience?.pause();
     if (!this.context || !this.isPlaying) return;
     const now = this.context.currentTime;
     this.master?.gain.cancelScheduledValues(now);
@@ -91,6 +104,8 @@ export class StereoToneEngine {
 
   async dispose() {
     this.stop();
+    this.ambience?.dispose();
+    this.ambience = null;
     const context = this.context;
     this.context = null;
     if (context && context.state !== "closed") await context.close();
