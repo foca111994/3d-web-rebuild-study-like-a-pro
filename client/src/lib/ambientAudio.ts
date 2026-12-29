@@ -1,4 +1,4 @@
-/** Original procedural ambience for Study Like a Pro. No audio files or samples. */
+/** Procedural ambience and one CC0 rain field recording for Study Like a Pro. */
 export type AmbientLayer = "rain" | "ocean" | "warm" | "beat";
 
 const layers: AmbientLayer[] = ["rain", "ocean", "warm", "beat"];
@@ -9,6 +9,7 @@ export class AmbientAudio {
   private levels: Record<AmbientLayer, number> = { rain: 0, ocean: 0, warm: 0, beat: 0 };
   private sources: AudioScheduledSourceNode[] = [];
   private whiteNoise: AudioBuffer;
+  private rain: HTMLAudioElement;
   private timer: number | null = null;
   private nextStep = 0;
   private step = 0;
@@ -19,36 +20,45 @@ export class AmbientAudio {
     this.output.gain.value = 0;
     this.output.connect(destination);
     this.whiteNoise = this.makeNoise(false);
+    this.rain = new Audio("/audio/pnw-rain-field-recording.mp3");
+    this.rain.loop = true;
+    this.rain.preload = "none";
     for (const layer of layers) {
       this.gains[layer] = context.createGain();
       this.gains[layer].gain.value = 0;
       this.gains[layer].connect(this.output);
     }
-    this.makeTexture("rain", "highpass", 720, 0.11);
+    this.context.createMediaElementSource(this.rain).connect(this.gains.rain);
     this.makeTexture("ocean", "lowpass", 510, 0.25);
     this.makeTexture("warm", "lowpass", 350, 0.17, true);
   }
 
-  setLevel(layer: AmbientLayer, percent: number) {
+  async setLevel(layer: AmbientLayer, percent: number) {
     const safe = Math.max(0, Math.min(100, percent));
     this.levels[layer] = safe;
     const now = this.context.currentTime;
     this.gains[layer].gain.setTargetAtTime(Math.pow(safe / 100, 1.45), now, 0.07);
+    if (layer === "rain") {
+      if (safe > 0 && this.active) await this.rain.play();
+      else if (safe === 0) this.rain.pause();
+    }
     if (layer === "beat" && this.active) {
       if (safe > 0 && this.timer === null) this.startBeat();
       if (safe === 0) this.stopBeat();
     }
   }
 
-  resume() {
+  async resume() {
     this.active = true;
     this.output.gain.setTargetAtTime(1, this.context.currentTime, 0.1);
+    if (this.levels.rain > 0) await this.rain.play();
     if (this.levels.beat > 0) this.startBeat();
   }
 
   pause() {
     this.active = false;
     this.output.gain.setTargetAtTime(0, this.context.currentTime, 0.06);
+    this.rain.pause();
     this.stopBeat();
   }
 
@@ -77,7 +87,7 @@ export class AmbientAudio {
     return buffer;
   }
 
-  private makeTexture(layer: "rain" | "ocean" | "warm", filterType: BiquadFilterType, frequency: number, gain: number, brown = false) {
+  private makeTexture(layer: "ocean" | "warm", filterType: BiquadFilterType, frequency: number, gain: number, brown = false) {
     const source = this.context.createBufferSource();
     source.buffer = brown ? this.makeNoise(true) : this.whiteNoise;
     source.loop = true;

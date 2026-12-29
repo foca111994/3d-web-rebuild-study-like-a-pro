@@ -137,10 +137,17 @@ export default function FocusAudioLab() {
     if (playing) deadline.current = Date.now() + next * 60 * 1000;
   };
 
-  const changeAmbient = (layer: AmbientLayer, value: number) => {
+  const changeAmbient = async (layer: AmbientLayer, value: number) => {
     setAmbientLevels((current) => ({ ...current, [layer]: value }));
     if (value > 0) lastAmbientLevels.current[layer] = value;
-    engine.current.setAmbientLevel(layer, value);
+    try {
+      await engine.current.setAmbientLevel(layer, value);
+      setError(false);
+    } catch {
+      setAmbientLevels((current) => ({ ...current, [layer]: 0 }));
+      void engine.current.setAmbientLevel(layer, 0);
+      setError(true);
+    }
   };
 
   const togglePlayback = async () => {
