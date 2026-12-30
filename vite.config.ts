@@ -243,7 +243,18 @@ function vitePluginCourseSharePages(): Plugin {
         fs.writeFileSync(path.join(routeDirectory, "index.html"), page, "utf-8");
       };
 
-      for (const course of PUBLIC_COURSES.filter((item) => !item.hidden)) {
+      const visibleCourses = PUBLIC_COURSES.filter((item) => !item.hidden);
+      for (const course of visibleCourses) {
+        const preview = path.join(PROJECT_ROOT, "client", "public", "social-previews", `${course.slug}-red.jpg`);
+        if (!course.catalog.title.trim() || !course.catalog.description.trim()) {
+          throw new Error(`Missing share title or description for course: ${course.slug}`);
+        }
+        if (!fs.existsSync(preview) || fs.statSync(preview).size === 0) {
+          throw new Error(`Missing social preview for course: ${course.slug} (${preview})`);
+        }
+      }
+
+      for (const course of visibleCourses) {
         const title = `${course.catalog.title} | Study Like a Pro`;
         const description = `${course.catalog.description} ${footerLine}.`;
         const canonicalUrl = `${siteUrl}/${course.slug}`;
