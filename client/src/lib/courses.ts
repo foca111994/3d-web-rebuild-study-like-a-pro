@@ -241,7 +241,7 @@ export const COURSES: Course[] = [
     officialUrl: "https://go.hotmart.com/P109241664N",
     status: "Ver disponibilidad",
     image: "/courses/beat-pro-card.webp",
-    catalog: { title: "Beat Pro", category: "Música · Producción", description: "Del pulso al groove: aprendé a construir beats con una base rítmica clara." },
+    catalog: { title: "Beat Pro", category: "Música · Producción", description: "Dale pulso a tus ideas: aprendé ritmo, compás y groove para crear beats con más intención." },
   },
   {
     number: "16",
